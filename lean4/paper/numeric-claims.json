@@ -1,0 +1,1515 @@
+{
+  "schema_version": 1,
+  "paper": "../../paper/guided_proof_space_evolution.tex",
+  "policy": {
+    "all_numeric_body_lines_must_be_classified": true,
+    "mathematical_numeric_lines_require_paper_map_and_lean_declarations": true,
+    "arithmetic_examples_require_executable_checks": true,
+    "manifest_refresh_requires_review": true
+  },
+  "arithmetic_checks": [
+    {
+      "id": "illustrative-route-weights-sum",
+      "group": "illustrative-route-weights",
+      "expected_percentages": [
+        60,
+        25,
+        15
+      ],
+      "expected_sum": 100
+    }
+  ],
+  "entries": [
+    {
+      "id": "N0048",
+      "line": 48,
+      "exact": "\\title{\\color{navy}\\bfseries Guided Proof-Space Evolution\\\\[4pt]\\large Proof Length, Search Probability and the Cost of Keeping a Reserve}",
+      "numeric_tokens": [
+        "4"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0049",
+      "line": 49,
+      "exact": "\\author{Alex Chengyu Li\\\\[-1pt]\\small\\href{https://orcid.org/0009-0008-4516-8946}{ORCID 0009-0008-4516-8946}}",
+      "numeric_tokens": [
+        "1",
+        "0009",
+        "0008",
+        "4516",
+        "8946",
+        "0009",
+        "0008",
+        "4516",
+        "8946"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0050",
+      "line": 50,
+      "exact": "\\date{December 27, 2026}",
+      "numeric_tokens": [
+        "27",
+        "2026"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0058",
+      "line": 58,
+      "exact": "Imagine a checker that accepts two binary strings, $10$ and $111111$, for the same question. A search program always tries strings beginning with zero. It may generate thousands of different strings without finding either answer. Now let it spend every tenth attempt on the next string in the list",
+      "numeric_tokens": [
+        "10",
+        "111111"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "worked-examples",
+      "paper_labels": [
+        "prop:dovetail",
+        "thm:finite-radius",
+        "thm:and-balance-identity"
+      ],
+      "lean_declarations": [
+        "candidateStringCount",
+        "candidateStringCount_closedForm",
+        "count_rec",
+        "count_strict",
+        "count_succ",
+        "deterministicDovetailing_block_count",
+        "oneUnitBalancingIdentity",
+        "proofRadius_minimal",
+        "proofRadius_verified",
+        "rank_finite",
+        "rank_injective",
+        "rank_lt_count",
+        "rank_surjective",
+        "scheduled_baseline",
+        "scheduled_hit",
+        "shortest_word",
+        "word_length"
+      ]
+    },
+    {
+      "id": "N0061",
+      "line": 61,
+      "exact": " \\varnothing,\\ 0,\\ 1,\\ 00,\\ 01,\\ 10,\\ 11,\\ \\ldots",
+      "numeric_tokens": [
+        "0",
+        "1",
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "worked-examples",
+      "paper_labels": [
+        "prop:dovetail",
+        "thm:finite-radius",
+        "thm:and-balance-identity"
+      ],
+      "lean_declarations": [
+        "candidateStringCount",
+        "candidateStringCount_closedForm",
+        "count_rec",
+        "count_strict",
+        "count_succ",
+        "deterministicDovetailing_block_count",
+        "oneUnitBalancingIdentity",
+        "proofRadius_minimal",
+        "proofRadius_verified",
+        "rank_finite",
+        "rank_injective",
+        "rank_lt_count",
+        "rank_surjective",
+        "scheduled_baseline",
+        "scheduled_hit",
+        "shortest_word",
+        "word_length"
+      ]
+    },
+    {
+      "id": "N0066",
+      "line": 66,
+      "exact": "A second change matters when a proof has several parts. Suppose two lemmas are both necessary, each attempt succeeds independently with probability one half, and four attempts are available. One attempt on the first lemma and three on the second give a probability $7/16$ of obtaining both. Two attempts on each give $9/16$. This gain of $1/8$ is an instance of the allocation formula below. If either lemma alone sufficed, the same calculation would use a different event.",
+      "numeric_tokens": [
+        "7",
+        "16",
+        "9",
+        "16",
+        "1",
+        "8"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "worked-examples",
+      "paper_labels": [
+        "prop:dovetail",
+        "thm:finite-radius",
+        "thm:and-balance-identity"
+      ],
+      "lean_declarations": [
+        "candidateStringCount",
+        "candidateStringCount_closedForm",
+        "count_rec",
+        "count_strict",
+        "count_succ",
+        "deterministicDovetailing_block_count",
+        "oneUnitBalancingIdentity",
+        "proofRadius_minimal",
+        "proofRadius_verified",
+        "rank_finite",
+        "rank_injective",
+        "rank_lt_count",
+        "rank_surjective",
+        "scheduled_baseline",
+        "scheduled_hit",
+        "shortest_word",
+        "word_length"
+      ]
+    },
+    {
+      "id": "N0073",
+      "line": 73,
+      "exact": "Fix an alphabet with $b\\ge1$ ordered symbols, numbered from zero. List all finite words in order of length and break ties in dictionary order. We call this order shortlex. The rank starts at zero. The empty word has rank zero. Appending a digit $a$ to a word of rank $p$ gives rank $1+a+bp$. A nonzero rank $n$ recovers its last digit and prefix rank as the remainder and quotient of $n-1$ divided by $b$. The quotient is smaller than $n$, so decoding terminates. These two operations give inverse effective encodings. Throughout, computability on words means computability on their ranks.",
+      "numeric_tokens": [
+        "1",
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "radius",
+      "paper_labels": [
+        "def:machine-checkable",
+        "def:proof-radius",
+        "thm:finite-radius",
+        "prop:no-bound"
+      ],
+      "lean_declarations": [
+        "MachineCheckableSystem",
+        "ProofCode",
+        "Provable",
+        "Target",
+        "UniformRadiusBound",
+        "boundedDecision",
+        "bounded_computable",
+        "candidateStringCount",
+        "candidateStringCount_closedForm",
+        "codeLength",
+        "codeLength_le_iff",
+        "count_computable",
+        "count_rec",
+        "count_strict",
+        "count_succ",
+        "decisionProcedureOfUniformBound",
+        "firstProof",
+        "fullRadius",
+        "haltingSystem",
+        "halting_iff",
+        "halting_no_bound",
+        "halting_undecidable",
+        "length_computable",
+        "length_succ",
+        "no_statement_length_bound",
+        "no_uniform_bound_of_no_boolean_decider",
+        "proofRadius",
+        "proofRadius_minimal",
+        "proofRadius_verified",
+        "radius_top_iff",
+        "rank_finite",
+        "rank_injective",
+        "rank_lt_count",
+        "rank_surjective",
+        "scan_spec",
+        "shortest_word",
+        "shortlex",
+        "shortlex_bijective",
+        "shortlex_length",
+        "shortlex_snoc",
+        "wordRank",
+        "word_length",
+        "word_no_bound",
+        "word_provable_iff"
+      ]
+    },
+    {
+      "id": "N0075",
+      "line": 75,
+      "exact": "A system $T$ has a total computable Boolean verifier $V(p,x)$ on proof and target ranks. An accepted word may describe a derivation, a certificate or a sequence of tactics. A target $x$ is provable when $V(p,x)=1$ for some $p$. Write $C_b(r)$ for the number of words through length $r$. Then",
+      "numeric_tokens": [
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "radius",
+      "paper_labels": [
+        "def:machine-checkable",
+        "def:proof-radius",
+        "thm:finite-radius",
+        "prop:no-bound"
+      ],
+      "lean_declarations": [
+        "MachineCheckableSystem",
+        "ProofCode",
+        "Provable",
+        "Target",
+        "UniformRadiusBound",
+        "boundedDecision",
+        "bounded_computable",
+        "candidateStringCount",
+        "candidateStringCount_closedForm",
+        "codeLength",
+        "codeLength_le_iff",
+        "count_computable",
+        "count_rec",
+        "count_strict",
+        "count_succ",
+        "decisionProcedureOfUniformBound",
+        "firstProof",
+        "fullRadius",
+        "haltingSystem",
+        "halting_iff",
+        "halting_no_bound",
+        "halting_undecidable",
+        "length_computable",
+        "length_succ",
+        "no_statement_length_bound",
+        "no_uniform_bound_of_no_boolean_decider",
+        "proofRadius",
+        "proofRadius_minimal",
+        "proofRadius_verified",
+        "radius_top_iff",
+        "rank_finite",
+        "rank_injective",
+        "rank_lt_count",
+        "rank_surjective",
+        "scan_spec",
+        "shortest_word",
+        "shortlex",
+        "shortlex_bijective",
+        "shortlex_length",
+        "shortlex_snoc",
+        "wordRank",
+        "word_length",
+        "word_no_bound",
+        "word_provable_iff"
+      ]
+    },
+    {
+      "id": "N0078",
+      "line": 78,
+      "exact": " C_b(0)=1,\\qquad C_b(r+1)=1+bC_b(r),\\qquad",
+      "numeric_tokens": [
+        "0",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "radius",
+      "paper_labels": [
+        "def:machine-checkable",
+        "def:proof-radius",
+        "thm:finite-radius",
+        "prop:no-bound"
+      ],
+      "lean_declarations": [
+        "MachineCheckableSystem",
+        "ProofCode",
+        "Provable",
+        "Target",
+        "UniformRadiusBound",
+        "boundedDecision",
+        "bounded_computable",
+        "candidateStringCount",
+        "candidateStringCount_closedForm",
+        "codeLength",
+        "codeLength_le_iff",
+        "count_computable",
+        "count_rec",
+        "count_strict",
+        "count_succ",
+        "decisionProcedureOfUniformBound",
+        "firstProof",
+        "fullRadius",
+        "haltingSystem",
+        "halting_iff",
+        "halting_no_bound",
+        "halting_undecidable",
+        "length_computable",
+        "length_succ",
+        "no_statement_length_bound",
+        "no_uniform_bound_of_no_boolean_decider",
+        "proofRadius",
+        "proofRadius_minimal",
+        "proofRadius_verified",
+        "radius_top_iff",
+        "rank_finite",
+        "rank_injective",
+        "rank_lt_count",
+        "rank_surjective",
+        "scan_spec",
+        "shortest_word",
+        "shortlex",
+        "shortlex_bijective",
+        "shortlex_length",
+        "shortlex_snoc",
+        "wordRank",
+        "word_length",
+        "word_no_bound",
+        "word_provable_iff"
+      ]
+    },
+    {
+      "id": "N0079",
+      "line": 79,
+      "exact": " C_b(r)=\\sum_{k=0}^r b^k.",
+      "numeric_tokens": [
+        "0"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "radius",
+      "paper_labels": [
+        "def:machine-checkable",
+        "def:proof-radius",
+        "thm:finite-radius",
+        "prop:no-bound"
+      ],
+      "lean_declarations": [
+        "MachineCheckableSystem",
+        "ProofCode",
+        "Provable",
+        "Target",
+        "UniformRadiusBound",
+        "boundedDecision",
+        "bounded_computable",
+        "candidateStringCount",
+        "candidateStringCount_closedForm",
+        "codeLength",
+        "codeLength_le_iff",
+        "count_computable",
+        "count_rec",
+        "count_strict",
+        "count_succ",
+        "decisionProcedureOfUniformBound",
+        "firstProof",
+        "fullRadius",
+        "haltingSystem",
+        "halting_iff",
+        "halting_no_bound",
+        "halting_undecidable",
+        "length_computable",
+        "length_succ",
+        "no_statement_length_bound",
+        "no_uniform_bound_of_no_boolean_decider",
+        "proofRadius",
+        "proofRadius_minimal",
+        "proofRadius_verified",
+        "radius_top_iff",
+        "rank_finite",
+        "rank_injective",
+        "rank_lt_count",
+        "rank_surjective",
+        "scan_spec",
+        "shortest_word",
+        "shortlex",
+        "shortlex_bijective",
+        "shortlex_length",
+        "shortlex_snoc",
+        "wordRank",
+        "word_length",
+        "word_no_bound",
+        "word_provable_iff"
+      ]
+    },
+    {
+      "id": "N0088",
+      "line": 88,
+      "exact": "For any provable target, scanning ranks in order reaches a shortest proof in at most $C_b(R_T(x))$ tests. For $b>1$ this count is $(b^{R_T(x)+1}-1)/(b-1)$.",
+      "numeric_tokens": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "radius",
+      "paper_labels": [
+        "def:machine-checkable",
+        "def:proof-radius",
+        "thm:finite-radius",
+        "prop:no-bound"
+      ],
+      "lean_declarations": [
+        "MachineCheckableSystem",
+        "ProofCode",
+        "Provable",
+        "Target",
+        "UniformRadiusBound",
+        "boundedDecision",
+        "bounded_computable",
+        "candidateStringCount",
+        "candidateStringCount_closedForm",
+        "codeLength",
+        "codeLength_le_iff",
+        "count_computable",
+        "count_rec",
+        "count_strict",
+        "count_succ",
+        "decisionProcedureOfUniformBound",
+        "firstProof",
+        "fullRadius",
+        "haltingSystem",
+        "halting_iff",
+        "halting_no_bound",
+        "halting_undecidable",
+        "length_computable",
+        "length_succ",
+        "no_statement_length_bound",
+        "no_uniform_bound_of_no_boolean_decider",
+        "proofRadius",
+        "proofRadius_minimal",
+        "proofRadius_verified",
+        "radius_top_iff",
+        "rank_finite",
+        "rank_injective",
+        "rank_lt_count",
+        "rank_surjective",
+        "scan_spec",
+        "shortest_word",
+        "shortlex",
+        "shortlex_bijective",
+        "shortlex_length",
+        "shortlex_snoc",
+        "wordRank",
+        "word_length",
+        "word_no_bound",
+        "word_provable_iff"
+      ]
+    },
+    {
+      "id": "N0092",
+      "line": 92,
+      "exact": "The accepted ranks form a nonempty subset of the natural numbers. Its least element $p$ has minimal length by the rank calculation. The scan uses $p+1$ tests, and $p<C_b(R_T(x))$. Summing the geometric progression gives the formula.",
+      "numeric_tokens": [
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "radius",
+      "paper_labels": [
+        "def:machine-checkable",
+        "def:proof-radius",
+        "thm:finite-radius",
+        "prop:no-bound"
+      ],
+      "lean_declarations": [
+        "MachineCheckableSystem",
+        "ProofCode",
+        "Provable",
+        "Target",
+        "UniformRadiusBound",
+        "boundedDecision",
+        "bounded_computable",
+        "candidateStringCount",
+        "candidateStringCount_closedForm",
+        "codeLength",
+        "codeLength_le_iff",
+        "count_computable",
+        "count_rec",
+        "count_strict",
+        "count_succ",
+        "decisionProcedureOfUniformBound",
+        "firstProof",
+        "fullRadius",
+        "haltingSystem",
+        "halting_iff",
+        "halting_no_bound",
+        "halting_undecidable",
+        "length_computable",
+        "length_succ",
+        "no_statement_length_bound",
+        "no_uniform_bound_of_no_boolean_decider",
+        "proofRadius",
+        "proofRadius_minimal",
+        "proofRadius_verified",
+        "radius_top_iff",
+        "rank_finite",
+        "rank_injective",
+        "rank_lt_count",
+        "rank_surjective",
+        "scan_spec",
+        "shortest_word",
+        "shortlex",
+        "shortlex_bijective",
+        "shortlex_length",
+        "shortlex_snoc",
+        "wordRank",
+        "word_length",
+        "word_no_bound",
+        "word_provable_iff"
+      ]
+    },
+    {
+      "id": "N0100",
+      "line": 100,
+      "exact": "For input $x$, compute $c=C_b(B(x))$ by the recurrence. Begin with a false flag. For $j=0,\\ldots,c-1$, set it to true if $V(j,x)=1$, and otherwise retain it. This bounded recursion on computable functions is computable. After $j$ tests the flag is true just when some rank below $j$ was accepted, by induction. The assumed bound makes the final flag a decider for provability. For the length-only claim, compute the length from the target rank by decoding, then compose.",
+      "numeric_tokens": [
+        "0",
+        "1",
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "radius",
+      "paper_labels": [
+        "def:machine-checkable",
+        "def:proof-radius",
+        "thm:finite-radius",
+        "prop:no-bound"
+      ],
+      "lean_declarations": [
+        "MachineCheckableSystem",
+        "ProofCode",
+        "Provable",
+        "Target",
+        "UniformRadiusBound",
+        "boundedDecision",
+        "bounded_computable",
+        "candidateStringCount",
+        "candidateStringCount_closedForm",
+        "codeLength",
+        "codeLength_le_iff",
+        "count_computable",
+        "count_rec",
+        "count_strict",
+        "count_succ",
+        "decisionProcedureOfUniformBound",
+        "firstProof",
+        "fullRadius",
+        "haltingSystem",
+        "halting_iff",
+        "halting_no_bound",
+        "halting_undecidable",
+        "length_computable",
+        "length_succ",
+        "no_statement_length_bound",
+        "no_uniform_bound_of_no_boolean_decider",
+        "proofRadius",
+        "proofRadius_minimal",
+        "proofRadius_verified",
+        "radius_top_iff",
+        "rank_finite",
+        "rank_injective",
+        "rank_lt_count",
+        "rank_surjective",
+        "scan_spec",
+        "shortest_word",
+        "shortlex",
+        "shortlex_bijective",
+        "shortlex_length",
+        "shortlex_snoc",
+        "wordRank",
+        "word_length",
+        "word_no_bound",
+        "word_provable_iff"
+      ]
+    },
+    {
+      "id": "N0111",
+      "line": 111,
+      "exact": " M_\\pi(x)=\\sum_{p:V(p,x)=1}\\pi(p),\\qquad",
+      "numeric_tokens": [
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "mass",
+      "paper_labels": [
+        "def:proof-mass",
+        "prop:hitting",
+        "prop:cost-hitting",
+        "cor:guidance"
+      ],
+      "lean_declarations": [
+        "ProposalProtocol",
+        "accumulated_cost",
+        "costAwareHittingLaw",
+        "distance_at_zero",
+        "distance_positive_mass",
+        "exp_guidanceGain",
+        "expectedAttempts",
+        "expectedAttempts_eq_tsum_failureTail",
+        "expectedAttempts_ratio",
+        "failureTail",
+        "failureTail_le_exp",
+        "failureTail_tendsto_zero",
+        "guidanceGain",
+        "multiplicativeGuidanceLaw",
+        "policyRelativeDistance",
+        "proofMass",
+        "proofMassReal",
+        "proofMass_le_one"
+      ]
+    },
+    {
+      "id": "N0112",
+      "line": 112,
+      "exact": " D_\\pi(x)=\\begin{cases}-\\log M_\\pi(x)&M_\\pi(x)>0,\\\\",
+      "numeric_tokens": [
+        "0"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "mass",
+      "paper_labels": [
+        "def:proof-mass",
+        "prop:hitting",
+        "prop:cost-hitting",
+        "cor:guidance"
+      ],
+      "lean_declarations": [
+        "ProposalProtocol",
+        "accumulated_cost",
+        "costAwareHittingLaw",
+        "distance_at_zero",
+        "distance_positive_mass",
+        "exp_guidanceGain",
+        "expectedAttempts",
+        "expectedAttempts_eq_tsum_failureTail",
+        "expectedAttempts_ratio",
+        "failureTail",
+        "failureTail_le_exp",
+        "failureTail_tendsto_zero",
+        "guidanceGain",
+        "multiplicativeGuidanceLaw",
+        "policyRelativeDistance",
+        "proofMass",
+        "proofMassReal",
+        "proofMass_le_one"
+      ]
+    },
+    {
+      "id": "N0113",
+      "line": 113,
+      "exact": "                         +\\infty&M_\\pi(x)=0.\\end{cases}",
+      "numeric_tokens": [
+        "0"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "mass",
+      "paper_labels": [
+        "def:proof-mass",
+        "prop:hitting",
+        "prop:cost-hitting",
+        "cor:guidance"
+      ],
+      "lean_declarations": [
+        "ProposalProtocol",
+        "accumulated_cost",
+        "costAwareHittingLaw",
+        "distance_at_zero",
+        "distance_positive_mass",
+        "exp_guidanceGain",
+        "expectedAttempts",
+        "expectedAttempts_eq_tsum_failureTail",
+        "expectedAttempts_ratio",
+        "failureTail",
+        "failureTail_le_exp",
+        "failureTail_tendsto_zero",
+        "guidanceGain",
+        "multiplicativeGuidanceLaw",
+        "policyRelativeDistance",
+        "proofMass",
+        "proofMassReal",
+        "proofMass_le_one"
+      ]
+    },
+    {
+      "id": "N0119",
+      "line": 119,
+      "exact": "Let $N$ be the number of attempts through the first success. For independent draws of common mass $M>0$, all of the first $n$ must fail for $N>n$. Thus $\\Pr(N>n)=(1-M)^n\\le\\exp(-nM)$, using $1-M\\le\\exp(-M)$. Summing over $n\\ge0$ gives $\\E N=1/M$. For $M=0$ every finite prefix fails with probability one.",
+      "numeric_tokens": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "mass",
+      "paper_labels": [
+        "def:proof-mass",
+        "prop:hitting",
+        "prop:cost-hitting",
+        "cor:guidance"
+      ],
+      "lean_declarations": [
+        "ProposalProtocol",
+        "accumulated_cost",
+        "costAwareHittingLaw",
+        "distance_at_zero",
+        "distance_positive_mass",
+        "exp_guidanceGain",
+        "expectedAttempts",
+        "expectedAttempts_eq_tsum_failureTail",
+        "expectedAttempts_ratio",
+        "failureTail",
+        "failureTail_le_exp",
+        "failureTail_tendsto_zero",
+        "guidanceGain",
+        "multiplicativeGuidanceLaw",
+        "policyRelativeDistance",
+        "proofMass",
+        "proofMassReal",
+        "proofMass_le_one"
+      ]
+    },
+    {
+      "id": "N0122",
+      "line": 122,
+      "exact": "Take $M>0$. Suppose the pairs of costs and outcomes are independent and identically distributed across attempts. A cost $C_j$ is nonnegative and has finite mean $c$. It may depend on the outcome of its own attempt. Since reaching attempt $j$ depends only on earlier attempts, summing the nonnegative expenditures gives",
+      "numeric_tokens": [
+        "0"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "mass",
+      "paper_labels": [
+        "def:proof-mass",
+        "prop:hitting",
+        "prop:cost-hitting",
+        "cor:guidance"
+      ],
+      "lean_declarations": [
+        "ProposalProtocol",
+        "accumulated_cost",
+        "costAwareHittingLaw",
+        "distance_at_zero",
+        "distance_positive_mass",
+        "exp_guidanceGain",
+        "expectedAttempts",
+        "expectedAttempts_eq_tsum_failureTail",
+        "expectedAttempts_ratio",
+        "failureTail",
+        "failureTail_le_exp",
+        "failureTail_tendsto_zero",
+        "guidanceGain",
+        "multiplicativeGuidanceLaw",
+        "policyRelativeDistance",
+        "proofMass",
+        "proofMassReal",
+        "proofMass_le_one"
+      ]
+    },
+    {
+      "id": "N0125",
+      "line": 125,
+      "exact": " \\E\\sum_{j=1}^{N} C_j",
+      "numeric_tokens": [
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "mass",
+      "paper_labels": [
+        "def:proof-mass",
+        "prop:hitting",
+        "prop:cost-hitting",
+        "cor:guidance"
+      ],
+      "lean_declarations": [
+        "ProposalProtocol",
+        "accumulated_cost",
+        "costAwareHittingLaw",
+        "distance_at_zero",
+        "distance_positive_mass",
+        "exp_guidanceGain",
+        "expectedAttempts",
+        "expectedAttempts_eq_tsum_failureTail",
+        "expectedAttempts_ratio",
+        "failureTail",
+        "failureTail_le_exp",
+        "failureTail_tendsto_zero",
+        "guidanceGain",
+        "multiplicativeGuidanceLaw",
+        "policyRelativeDistance",
+        "proofMass",
+        "proofMassReal",
+        "proofMass_le_one"
+      ]
+    },
+    {
+      "id": "N0126",
+      "line": 126,
+      "exact": "   =\\sum_{j\\ge1}\\E[C_j\\mathbf{1}_{N\\ge j}]",
+      "numeric_tokens": [
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "mass",
+      "paper_labels": [
+        "def:proof-mass",
+        "prop:hitting",
+        "prop:cost-hitting",
+        "cor:guidance"
+      ],
+      "lean_declarations": [
+        "ProposalProtocol",
+        "accumulated_cost",
+        "costAwareHittingLaw",
+        "distance_at_zero",
+        "distance_positive_mass",
+        "exp_guidanceGain",
+        "expectedAttempts",
+        "expectedAttempts_eq_tsum_failureTail",
+        "expectedAttempts_ratio",
+        "failureTail",
+        "failureTail_le_exp",
+        "failureTail_tendsto_zero",
+        "guidanceGain",
+        "multiplicativeGuidanceLaw",
+        "policyRelativeDistance",
+        "proofMass",
+        "proofMassReal",
+        "proofMass_le_one"
+      ]
+    },
+    {
+      "id": "N0127",
+      "line": 127,
+      "exact": "   =\\sum_{j\\ge1}c(1-M)^{j-1}=\\frac cM.",
+      "numeric_tokens": [
+        "1",
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "mass",
+      "paper_labels": [
+        "def:proof-mass",
+        "prop:hitting",
+        "prop:cost-hitting",
+        "cor:guidance"
+      ],
+      "lean_declarations": [
+        "ProposalProtocol",
+        "accumulated_cost",
+        "costAwareHittingLaw",
+        "distance_at_zero",
+        "distance_positive_mass",
+        "exp_guidanceGain",
+        "expectedAttempts",
+        "expectedAttempts_eq_tsum_failureTail",
+        "expectedAttempts_ratio",
+        "failureTail",
+        "failureTail_le_exp",
+        "failureTail_tendsto_zero",
+        "guidanceGain",
+        "multiplicativeGuidanceLaw",
+        "policyRelativeDistance",
+        "proofMass",
+        "proofMassReal",
+        "proofMass_le_one"
+      ]
+    },
+    {
+      "id": "N0130",
+      "line": 130,
+      "exact": "This proof includes $M=1$, when there is no failure cost to estimate. If $0<M<1$, let $c_s,c_f$ be the two conditional means. Then $c/M=c_s+(1-M)c_f/M$. A policy can reduce the number of proposals and still increase the expected cost by spending more on each proposal.",
+      "numeric_tokens": [
+        "1",
+        "0",
+        "1",
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "mass",
+      "paper_labels": [
+        "def:proof-mass",
+        "prop:hitting",
+        "prop:cost-hitting",
+        "cor:guidance"
+      ],
+      "lean_declarations": [
+        "ProposalProtocol",
+        "accumulated_cost",
+        "costAwareHittingLaw",
+        "distance_at_zero",
+        "distance_positive_mass",
+        "exp_guidanceGain",
+        "expectedAttempts",
+        "expectedAttempts_eq_tsum_failureTail",
+        "expectedAttempts_ratio",
+        "failureTail",
+        "failureTail_le_exp",
+        "failureTail_tendsto_zero",
+        "guidanceGain",
+        "multiplicativeGuidanceLaw",
+        "policyRelativeDistance",
+        "proofMass",
+        "proofMassReal",
+        "proofMass_le_one"
+      ]
+    },
+    {
+      "id": "N0141",
+      "line": 141,
+      "exact": "Fix a provable target and a baseline of mass $m>0$. Continue after every finite sequence of misses. On each attempt, conditional on the entire history of misses so far, reserve probability $\\varepsilon\\in(0,1]$ for a fresh draw from the same baseline. The other channel may use that history arbitrarily. The probability of missing through attempt $n$ is at most $(1-\\varepsilon m)^n$. The search finds a proof almost surely and $\\E N\\le1/(\\varepsilon m)$.",
+      "numeric_tokens": [
+        "0",
+        "0",
+        "1",
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "reserve",
+      "paper_labels": [
+        "def:support-complete",
+        "thm:fair-mixture",
+        "cor:reserve-distance",
+        "prop:dovetail",
+        "cor:finite-portfolio"
+      ],
+      "lean_declarations": [
+        "SupportComplete",
+        "adaptiveFailureProduct_le",
+        "adaptive_reserve",
+        "completenessReserve_distance_le",
+        "completenessReserve_expectedAttempts_le",
+        "completenessReserve_failureTail_tendsto_zero",
+        "completenessReserve_positive",
+        "deterministicDovetailing_block_count",
+        "fairComponent_le_mixedMass",
+        "mixedMass",
+        "mixedMass_le_one",
+        "portfolio_hits",
+        "portfolio_schedule",
+        "portfolio_unbounded_work_reaches_radius",
+        "proposal_reserve",
+        "scheduled_baseline",
+        "scheduled_hit"
+      ]
+    },
+    {
+      "id": "N0145",
+      "line": 145,
+      "exact": "Write $S_n=\\Pr(N>n)$, so $S_0=1$. When $S_n>0$, average the guided distribution over histories conditional on these misses. Its mass $g_n$ is nonnegative. The conditional hit probability is $h_n=(1-\\varepsilon)g_n+\\varepsilon m$. Therefore $S_{n+1}=S_n(1-h_n)$. If $S_n=0$, every subsequent tail probability is zero and any choice of the guided distribution gives the recurrence. Induction gives the bound, which tends to zero. Summing the tails proves the expectation bound.",
+      "numeric_tokens": [
+        "0",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "reserve",
+      "paper_labels": [
+        "def:support-complete",
+        "thm:fair-mixture",
+        "cor:reserve-distance",
+        "prop:dovetail",
+        "cor:finite-portfolio"
+      ],
+      "lean_declarations": [
+        "SupportComplete",
+        "adaptiveFailureProduct_le",
+        "adaptive_reserve",
+        "completenessReserve_distance_le",
+        "completenessReserve_expectedAttempts_le",
+        "completenessReserve_failureTail_tendsto_zero",
+        "completenessReserve_positive",
+        "deterministicDovetailing_block_count",
+        "fairComponent_le_mixedMass",
+        "mixedMass",
+        "mixedMass_le_one",
+        "portfolio_hits",
+        "portfolio_schedule",
+        "portfolio_unbounded_work_reaches_radius",
+        "proposal_reserve",
+        "scheduled_baseline",
+        "scheduled_hit"
+      ]
+    },
+    {
+      "id": "N0154",
+      "line": 154,
+      "exact": "Let $W(t)$ count the baseline checks made in the first $t$ slots, in shortlex order. Suppose $W(t+q)\\ge W(t)+1$ for a positive integer $q$ and every $t$. Induction gives $W(qn)\\ge n$. A proof reached at the $n$th baseline check is thus reached by slot $qn$ even if the intervening proposals all fail. The unit here is a slot. No common wall-clock duration is assumed.",
+      "numeric_tokens": [
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "reserve",
+      "paper_labels": [
+        "def:support-complete",
+        "thm:fair-mixture",
+        "cor:reserve-distance",
+        "prop:dovetail",
+        "cor:finite-portfolio"
+      ],
+      "lean_declarations": [
+        "SupportComplete",
+        "adaptiveFailureProduct_le",
+        "adaptive_reserve",
+        "completenessReserve_distance_le",
+        "completenessReserve_expectedAttempts_le",
+        "completenessReserve_failureTail_tendsto_zero",
+        "completenessReserve_positive",
+        "deterministicDovetailing_block_count",
+        "fairComponent_le_mixedMass",
+        "mixedMass",
+        "mixedMass_le_one",
+        "portfolio_hits",
+        "portfolio_schedule",
+        "portfolio_unbounded_work_reaches_radius",
+        "proposal_reserve",
+        "scheduled_baseline",
+        "scheduled_hit"
+      ]
+    },
+    {
+      "id": "N0168",
+      "line": 168,
+      "exact": "Suppose a team values each newly reachable target and keeps a probability estimate $p(B)$ of completing an action within budget $B$. An illustrative allocation might give a shared lemma $60\\%$ of the available slots, a second route $25\\%$ and the reserve $15\\%$. To revise these shares, let $v$ denote the estimated increase in reachable value conditional on success and $c>0$ the expected total cost. An index $vp(B)/c+u$ includes an exploration bonus $u$ to pay for trying poorly measured actions. It favors a shared lemma when that lemma unlocks several targets. It can miss a pair of useful steps that individually unlock nothing. We therefore examine a case in which the pair can be priced together.",
+      "numeric_tokens": [
+        "60"
+      ],
+      "classification": "checked-arithmetic-example",
+      "group": "illustrative-route-weights",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0173",
+      "line": 173,
+      "exact": "Suppose each attempt on either step fails with the same probability $q$, with $0<q<1$. Fix the number of attempts before seeing any outcomes. The attempt outcomes are mutually independent. Their joint vector is independent of the event that all remaining requirements are met. Let $R$ be the probability of this last event. With $a$ and $b$ attempts on the two steps, the chance of completing the route is",
+      "numeric_tokens": [
+        "0",
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "allocation",
+      "paper_labels": [
+        "def:and-response",
+        "thm:and-balance-identity",
+        "thm:and-balance-strict",
+        "cor:and-pairwise-balance"
+      ],
+      "lean_declarations": [
+        "PairOptimal",
+        "andRouteResponse",
+        "andRouteResponse_comm",
+        "edgeSuccess",
+        "oneUnitBalancingIdentity",
+        "pairOptimal_pairwiseBalanced",
+        "underfundedConjunct_strictlyImproves"
+      ]
+    },
+    {
+      "id": "N0176",
+      "line": 176,
+      "exact": " F(a,b)=R(1-q^a)(1-q^b).",
+      "numeric_tokens": [
+        "1",
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "allocation",
+      "paper_labels": [
+        "def:and-response",
+        "thm:and-balance-identity",
+        "thm:and-balance-strict",
+        "cor:and-pairwise-balance"
+      ],
+      "lean_declarations": [
+        "PairOptimal",
+        "andRouteResponse",
+        "andRouteResponse_comm",
+        "edgeSuccess",
+        "oneUnitBalancingIdentity",
+        "pairOptimal_pairwiseBalanced",
+        "underfundedConjunct_strictlyImproves"
+      ]
+    },
+    {
+      "id": "N0180",
+      "line": 180,
+      "exact": "If $b=a+d+2$ with $d\\ge0$ an integer, transferring one attempt from the second step to the first changes the probability by",
+      "numeric_tokens": [
+        "2"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "allocation",
+      "paper_labels": [
+        "def:and-response",
+        "thm:and-balance-identity",
+        "thm:and-balance-strict",
+        "cor:and-pairwise-balance"
+      ],
+      "lean_declarations": [
+        "PairOptimal",
+        "andRouteResponse",
+        "andRouteResponse_comm",
+        "edgeSuccess",
+        "oneUnitBalancingIdentity",
+        "pairOptimal_pairwiseBalanced",
+        "underfundedConjunct_strictlyImproves"
+      ]
+    },
+    {
+      "id": "N0183",
+      "line": 183,
+      "exact": " F(a+1,b-1)-F(a,b)=R q^a(1-q)(1-q^{d+1}).",
+      "numeric_tokens": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "allocation",
+      "paper_labels": [
+        "def:and-response",
+        "thm:and-balance-identity",
+        "thm:and-balance-strict",
+        "cor:and-pairwise-balance"
+      ],
+      "lean_declarations": [
+        "PairOptimal",
+        "andRouteResponse",
+        "andRouteResponse_comm",
+        "edgeSuccess",
+        "oneUnitBalancingIdentity",
+        "pairOptimal_pairwiseBalanced",
+        "underfundedConjunct_strictlyImproves"
+      ]
+    },
+    {
+      "id": "N0188",
+      "line": 188,
+      "exact": "The constant terms and the terms in $q^{a+b}$ cancel. The remaining terms are $R(q^a+q^b-q^{a+1}-q^{b-1})$. Factor out $R q^a(1-q)$ and use $b-1-a=d+1$.",
+      "numeric_tokens": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "allocation",
+      "paper_labels": [
+        "def:and-response",
+        "thm:and-balance-identity",
+        "thm:and-balance-strict",
+        "cor:and-pairwise-balance"
+      ],
+      "lean_declarations": [
+        "PairOptimal",
+        "andRouteResponse",
+        "andRouteResponse_comm",
+        "edgeSuccess",
+        "oneUnitBalancingIdentity",
+        "pairOptimal_pairwiseBalanced",
+        "underfundedConjunct_strictlyImproves"
+      ]
+    },
+    {
+      "id": "N0192",
+      "line": 192,
+      "exact": "For $R>0$ every factor is positive. If a required third step is impossible, $R=0$ and every allocation ties. In the opening example $R=1$, $q=1/2$, $a=1$ and $d=0$. The formula gives $1/8$.",
+      "numeric_tokens": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "2",
+        "1",
+        "0",
+        "1",
+        "8"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "allocation",
+      "paper_labels": [
+        "def:and-response",
+        "thm:and-balance-identity",
+        "thm:and-balance-strict",
+        "cor:and-pairwise-balance"
+      ],
+      "lean_declarations": [
+        "PairOptimal",
+        "andRouteResponse",
+        "andRouteResponse_comm",
+        "edgeSuccess",
+        "oneUnitBalancingIdentity",
+        "pairOptimal_pairwiseBalanced",
+        "underfundedConjunct_strictlyImproves"
+      ]
+    },
+    {
+      "id": "N0195",
+      "line": 195,
+      "exact": "For a fixed total number of attempts and $R>0$, any maximizing pair differs by at most one. Otherwise a transfer in the appropriate direction improves it. A maximizer exists because the feasible splits are finite. Symmetry then gives optimality of both balanced splits when the total is odd. These comparisons also preserve total cost when each attempt costs the same. An adaptive rule that reallocates after early success has a different feasible set.",
+      "numeric_tokens": [
+        "0"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "allocation",
+      "paper_labels": [
+        "def:and-response",
+        "thm:and-balance-identity",
+        "thm:and-balance-strict",
+        "cor:and-pairwise-balance"
+      ],
+      "lean_declarations": [
+        "PairOptimal",
+        "andRouteResponse",
+        "andRouteResponse_comm",
+        "edgeSuccess",
+        "oneUnitBalancingIdentity",
+        "pairOptimal_pairwiseBalanced",
+        "underfundedConjunct_strictlyImproves"
+      ]
+    },
+    {
+      "id": "N0211",
+      "line": 211,
+      "exact": "\\paragraph{Evidence.} The \\href{https://github.com/crabsatellite/guided-proof-space-evolution}{repository} and the \\href{https://doi.org/10.5281/zenodo.21996987}{archive} preserve the version history. To check this edition, use \\path{GuidedProofSearch_2026.zip} with Lean 4.32.2 and the supplied dependency manifest. From the folder containing \\texttt{lean-toolchain} and \\texttt{lakefile.toml} in this edition, run the commands below.",
+      "numeric_tokens": [
+        "10.5281",
+        "21996987",
+        "2026",
+        "4.32",
+        "2"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0228",
+      "line": 228,
+      "exact": "{\\small\\setlength{\\parskip}{5pt}",
+      "numeric_tokens": [
+        "5"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0267",
+      "line": 248,
+      "exact": "\\noindent\\textbf{P10.} {\\footnotesize\\texttt{portfolio\\_schedule}}\\enspace A block increment for each target suffices for each provable target to be hit at some finite stage.\\par",
+      "numeric_tokens": [
+        "0"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "p10",
+      "paper_labels": [
+        "cor:finite-portfolio"
+      ],
+      "lean_declarations": [
+        "portfolio_hits",
+        "portfolio_schedule",
+        "portfolio_unbounded_work_reaches_radius"
+      ]
+    },
+    {
+      "id": "N0271",
+      "line": 250,
+      "exact": "\\noindent\\textbf{P11.} {\\footnotesize\\texttt{oneUnitBalancingIdentity}}\\enspace The two-step response has the displayed one-attempt transfer identity.\\par",
+      "numeric_tokens": [
+        "1"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "p11",
+      "paper_labels": [
+        "thm:and-balance-identity"
+      ],
+      "lean_declarations": [
+        "oneUnitBalancingIdentity"
+      ]
+    },
+    {
+      "id": "N0275",
+      "line": 252,
+      "exact": "\\noindent\\textbf{P12.} {\\footnotesize\\texttt{pairOptimal\\_pairwiseBalanced}}\\enspace Positive residual success and an interior failure probability force any optimal split to differ by at most one.\\par",
+      "numeric_tokens": [
+        "2"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "p12",
+      "paper_labels": [
+        "cor:and-pairwise-balance"
+      ],
+      "lean_declarations": [
+        "PairOptimal",
+        "pairOptimal_pairwiseBalanced"
+      ]
+    },
+    {
+      "id": "N0279",
+      "line": 254,
+      "exact": "\\noindent\\textbf{P13.} {\\footnotesize\\texttt{earnedEdge\\_preserves\\_Reachable}}\\enspace Inputs reached at a common finite stage of the graph license the output of a checked rule.\\par",
+      "numeric_tokens": [
+        "3"
+      ],
+      "classification": "lean-bound-mathematics",
+      "group": "p13",
+      "paper_labels": [
+        "def:earned-graph"
+      ],
+      "lean_declarations": [
+        "ClaimEdge",
+        "EarnedClaimGraph",
+        "Reachable",
+        "earnedEdge_output_reachableAt_succ",
+        "earnedEdge_preserves_Reachable",
+        "reachStep",
+        "reachableAt",
+        "reachableAt_subset_succ",
+        "root_reachable",
+        "subset_reachStep"
+      ]
+    },
+    {
+      "id": "N0284",
+      "line": 258,
+      "exact": "\\begin{thebibliography}{9}",
+      "numeric_tokens": [
+        "9"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0285",
+      "line": 259,
+      "exact": "\\bibitem{church1936} Alonzo Church (1936). \\href{https://doi.org/10.2307/2371045}{An Unsolvable Problem of Elementary Number Theory}. American Journal of Mathematics 58, 345--363.",
+      "numeric_tokens": [
+        "936",
+        "1936",
+        "10.2307",
+        "2371045",
+        "58",
+        "345",
+        "363"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0286",
+      "line": 260,
+      "exact": "\\bibitem{turing1936} A. M. Turing (1936). \\href{https://doi.org/10.1112/plms/s2-42.1.230}{On Computable Numbers, with an Application to the Entscheidungsproblem}. Proceedings of the London Mathematical Society 42, 230--265.",
+      "numeric_tokens": [
+        "936",
+        "1936",
+        "10.1112",
+        "42.1",
+        "230",
+        "42",
+        "230",
+        "265"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0287",
+      "line": 261,
+      "exact": "\\bibitem{dean2025difficulty} Walter Dean and Alberto Naibo (2025). \\href{https://doi.org/10.1093/philmat/nkaf005}{Artificial Intelligence and Inherent Mathematical Difficulty}. Philosophia Mathematica 33, 283--329.",
+      "numeric_tokens": [
+        "025",
+        "2025",
+        "10.1093",
+        "05",
+        "33",
+        "283",
+        "329"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0288",
+      "line": 262,
+      "exact": "\\bibitem{polu2020} Stanislas Polu and Ilya Sutskever (2020). \\href{https://arxiv.org/abs/2009.03393}{Generative Language Modeling for Automated Theorem Proving}. arXiv 2009.03393.",
+      "numeric_tokens": [
+        "020",
+        "2020",
+        "2009.03393",
+        "2009.03393"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0289",
+      "line": 263,
+      "exact": "\\bibitem{yang2023leandojo} Kaiyu Yang, Aidan M. Swope, Alex Gu, Rahul Chalamala, Peiyang Song, Shixing Yu, Saad Godil, Ryan Prenger and Anima Anandkumar (2023). \\href{https://doi.org/10.52202/075280-0944}{LeanDojo: Theorem Proving with Retrieval-Augmented Language Models}. NeurIPS 36.",
+      "numeric_tokens": [
+        "023",
+        "2023",
+        "10.52202",
+        "075280",
+        "0944",
+        "36"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0290",
+      "line": 264,
+      "exact": "\\bibitem{li2026proofengine} Alex Chengyu Li (2026). \\href{https://doi.org/10.2139/ssrn.7237460}{Proof Engine Infrastructure: A Fail-Closed Claim-Graph Method for Accountable AI-Assisted Mathematical Research}. SSRN Scholarly Paper 7237460.",
+      "numeric_tokens": [
+        "026",
+        "2026",
+        "10.2139",
+        "7237460",
+        "7237460"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    },
+    {
+      "id": "N0293",
+      "line": 267,
+      "exact": "\\par\\medskip\\noindent{\\small First made public on 18 August 2026. \\href{https://doi.org/10.5281/zenodo.21996987}{10.5281/zenodo.21996987}}",
+      "numeric_tokens": [
+        "18",
+        "2026",
+        "10.5281",
+        "21996987",
+        "10.5281",
+        "21996987"
+      ],
+      "classification": "document-structure",
+      "group": "document-structure",
+      "paper_labels": [],
+      "lean_declarations": []
+    }
+  ]
+}

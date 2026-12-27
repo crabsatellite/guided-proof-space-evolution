@@ -2,8 +2,6 @@ name = "ProofSearchControl"
 version = "0.1.0"
 keywords = ["ai-mathematics", "proof-search", "resource-allocation"]
 defaultTargets = ["ProofSearchControl.Root"]
-packagesDir = "p"
-buildDir = "b"
 
 [leanOptions]
 pp.unicode.fun = true

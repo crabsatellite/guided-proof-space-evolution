@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "paper": "../../paper/guided_proof_space_evolution.tex",
+  "entries": [
+    {
+      "label": "def:machine-checkable",
+      "paper_line": 72,
+      "kind": "definition",
+      "title": "Machine-checkable proof system",
+      "basic_idea": "Truth status is separated from search by a total Boolean verifier on finite proof codes.",
+      "lean": [
+        "MachineCheckableSystem",
+        "Provable",
+        "shortlex",
+        "shortlex_bijective",
+        "shortlex_snoc",
+        "wordRank",
+        "word_provable_iff",
+        "Target",
+        "ProofCode"
+      ]
+    },
+    {
+      "label": "def:proof-radius",
+      "paper_line": 84,
+      "kind": "definition",
+      "title": "Proof radius",
+      "basic_idea": "Invert the cumulative word count at the least accepted rank. The full version assigns top when no rank is accepted.",
+      "lean": [
+        "codeLength",
+        "codeLength_le_iff",
+        "firstProof",
+        "fullRadius",
+        "proofRadius",
+        "radius_top_iff",
+        "shortlex_length"
+      ]
+    },
+    {
+      "label": "thm:finite-radius",
+      "paper_line": 87,
+      "kind": "theorem",
+      "title": "Finite positive radius",
+      "basic_idea": "A positive instance has an accepted least code, and the finite search ball has the geometric-series size stated in the paper.",
+      "lean": [
+        "candidateStringCount",
+        "candidateStringCount_closedForm",
+        "count_rec",
+        "count_strict",
+        "count_succ",
+        "proofRadius_minimal",
+        "proofRadius_verified",
+        "rank_finite",
+        "rank_injective",
+        "rank_lt_count",
+        "rank_surjective",
+        "shortest_word",
+        "word_length"
+      ]
+    },
+    {
+      "label": "prop:no-bound",
+      "paper_line": 95,
+      "kind": "proposition",
+      "title": "No computable uniform proof-radius bound",
+      "basic_idea": "Compute the finite shortlex search limit, recurse on its test count and contradict undecidability. The fixed-input halting problem supplies an actual undecidable instance.",
+      "lean": [
+        "UniformRadiusBound",
+        "boundedDecision",
+        "bounded_computable",
+        "count_computable",
+        "decisionProcedureOfUniformBound",
+        "haltingSystem",
+        "halting_iff",
+        "halting_no_bound",
+        "halting_undecidable",
+        "length_computable",
+        "length_succ",
+        "no_statement_length_bound",
+        "no_uniform_bound_of_no_boolean_decider",
+        "scan_spec",
+        "word_no_bound"
+      ]
+    },
+    {
+      "label": "def:proof-mass",
+      "paper_line": 107,
+      "kind": "definition",
+      "title": "Proof mass and policy-relative distance",
+      "basic_idea": "A complete proposal protocol is a PMF on finite outputs; accepted mass is summed before taking negative log distance.",
+      "lean": [
+        "ProposalProtocol",
+        "distance_at_zero",
+        "distance_positive_mass",
+        "policyRelativeDistance",
+        "proofMass",
+        "proofMassReal",
+        "proofMass_le_one"
+      ]
+    },
+    {
+      "label": "prop:hitting",
+      "paper_line": 118,
+      "kind": "proposition",
+      "title": "Verifier-guided hitting law",
+      "basic_idea": "Independent repeated attempts have a geometric failure tail whose tail sum is the inverse proof mass.",
+      "lean": [
+        "failureTail",
+        "expectedAttempts",
+        "expectedAttempts_eq_tsum_failureTail",
+        "failureTail_tendsto_zero",
+        "failureTail_le_exp"
+      ]
+    },
+    {
+      "label": "prop:cost-hitting",
+      "paper_line": 121,
+      "kind": "proposition",
+      "title": "Cost-aware hitting law",
+      "basic_idea": "Sum the nonnegative costs incurred on reaching each attempt. Independence produces a geometric cost series, including success with probability one.",
+      "lean": [
+        "accumulated_cost",
+        "costAwareHittingLaw"
+      ]
+    },
+    {
+      "label": "cor:guidance",
+      "paper_line": 132,
+      "kind": "corollary",
+      "title": "Multiplicative value of guidance",
+      "basic_idea": "The ratio of expected attempts is the proof-mass ratio, equivalently the exponential of log-mass guidance gain.",
+      "lean": [
+        "guidanceGain",
+        "expectedAttempts_ratio",
+        "exp_guidanceGain",
+        "multiplicativeGuidanceLaw"
+      ]
+    },
+    {
+      "label": "def:support-complete",
+      "paper_line": 137,
+      "kind": "definition",
+      "title": "Support-complete baseline",
+      "basic_idea": "Every provable target keeps strictly positive accepted mass in the fair lane.",
+      "lean": [
+        "SupportComplete",
+        "mixedMass"
+      ]
+    },
+    {
+      "label": "thm:fair-mixture",
+      "paper_line": 140,
+      "kind": "theorem",
+      "title": "Completeness preservation under adaptive guidance",
+      "basic_idea": "The conditional guided mass may vary with earlier failures. For each provable target the baseline reserve bounds the survival tail, its limit and its sum.",
+      "lean": [
+        "adaptiveFailureProduct_le",
+        "adaptive_reserve",
+        "completenessReserve_expectedAttempts_le",
+        "completenessReserve_failureTail_tendsto_zero",
+        "completenessReserve_positive",
+        "fairComponent_le_mixedMass",
+        "proposal_reserve",
+        "mixedMass_le_one"
+      ]
+    },
+    {
+      "label": "cor:reserve-distance",
+      "paper_line": 150,
+      "kind": "corollary",
+      "title": "Distance overhead of the completeness reserve",
+      "basic_idea": "The fair mixture loses at most minus log epsilon in policy-relative distance.",
+      "lean": [
+        "completenessReserve_distance_le"
+      ]
+    },
+    {
+      "label": "prop:dovetail",
+      "paper_line": 153,
+      "kind": "proposition",
+      "title": "Deterministic dovetailing guarantee",
+      "basic_idea": "One baseline step per q total steps executes N baseline steps by qN total steps.",
+      "lean": [
+        "deterministicDovetailing_block_count",
+        "scheduled_baseline",
+        "scheduled_hit"
+      ]
+    },
+    {
+      "label": "cor:finite-portfolio",
+      "paper_line": 156,
+      "kind": "corollary",
+      "title": "Finite target portfolio",
+      "basic_idea": "Unbounded cumulative fair work eventually exceeds every positive target's finite proof radius.",
+      "lean": [
+        "portfolio_hits",
+        "portfolio_schedule",
+        "portfolio_unbounded_work_reaches_radius"
+      ]
+    },
+    {
+      "label": "def:earned-graph",
+      "paper_line": 161,
+      "kind": "definition",
+      "title": "Earned-claim graph",
+      "basic_idea": "Only earned hyperedges propagate outputs when all conjunctive inputs are already reachable.",
+      "lean": [
+        "ClaimEdge",
+        "EarnedClaimGraph",
+        "Reachable",
+        "earnedEdge_output_reachableAt_succ",
+        "earnedEdge_preserves_Reachable",
+        "reachStep",
+        "reachableAt",
+        "reachableAt_subset_succ",
+        "root_reachable",
+        "subset_reachStep"
+      ]
+    },
+    {
+      "label": "def:control-action",
+      "paper_line": 164,
+      "kind": "definition",
+      "title": "Search-control action",
+      "basic_idea": "One schedulable action binds a target, open edge, mathematical route, generation tool, and intended verification boundary.",
+      "lean": [
+        "SearchControlAction",
+        "BudgetedClosureBelief"
+      ]
+    },
+    {
+      "label": "prn:closure-aware",
+      "paper_line": 167,
+      "kind": "principle",
+      "title": "Closure-aware resource allocation",
+      "basic_idea": "Rank actions by expected earned reachability per total generation, verification, transport, and composition cost, plus exploration value.",
+      "lean": [
+        "allocationIndex",
+        "portfolioObjective",
+        "totalEvidenceCost"
+      ],
+      "role": "design question or empirical conjecture, not a mathematical closure claim"
+    },
+    {
+      "label": "def:and-response",
+      "paper_line": 172,
+      "kind": "definition",
+      "title": "Homogeneous edge and two-edge AND response",
+      "basic_idea": "An edge succeeds after n attempts with probability one minus q to n; conjunctive closure multiplies edge responses and the remaining route factor.",
+      "lean": [
+        "edgeSuccess",
+        "andRouteResponse",
+        "andRouteResponse_comm"
+      ]
+    },
+    {
+      "label": "thm:and-balance-identity",
+      "paper_line": 179,
+      "kind": "theorem",
+      "title": "One-unit balancing identity",
+      "basic_idea": "The exact closure-probability gain factors into four interpretable positive terms.",
+      "lean": [
+        "oneUnitBalancingIdentity"
+      ]
+    },
+    {
+      "label": "thm:and-balance-strict",
+      "paper_line": 191,
+      "kind": "theorem",
+      "title": "Strict improvement of an underfunded conjunct",
+      "basic_idea": "For positive route remainder and failure probability strictly between zero and one, every factor in the balancing gain is positive.",
+      "lean": [
+        "underfundedConjunct_strictlyImproves"
+      ]
+    },
+    {
+      "label": "cor:and-pairwise-balance",
+      "paper_line": 194,
+      "kind": "corollary",
+      "title": "Pairwise balance of an optimal homogeneous AND allocation",
+      "basic_idea": "Any budget gap of two admits a same-total balancing move with strictly greater closure probability.",
+      "lean": [
+        "PairOptimal",
+        "pairOptimal_pairwiseBalanced"
+      ]
+    },
+    {
+      "label": "prn:proof-carrying",
+      "paper_line": 199,
+      "kind": "principle",
+      "title": "Proof-carrying exploration",
+      "basic_idea": "Fast exploratory tools are admissible only through independently checkable, semantically matching output artifacts.",
+      "lean": [
+        "totalEvidenceCost"
+      ],
+      "role": "design question or empirical conjecture, not a mathematical closure claim"
+    },
+    {
+      "label": "conj:guidance-calibration",
+      "paper_line": 202,
+      "kind": "empirical-conjecture",
+      "title": "Guidance-gain calibration",
+      "basic_idea": "The idealized exponential law should predict realized candidate reductions after declared corrections.",
+      "lean": [
+        "guidanceGainCalibrationConjecture"
+      ],
+      "role": "design question or empirical conjecture, not a mathematical closure claim"
+    },
+    {
+      "label": "conj:graph-portfolio",
+      "paper_line": 205,
+      "kind": "empirical-conjecture",
+      "title": "Graph-aware portfolio gain",
+      "basic_idea": "Shared-producer scheduling should outperform independent theorem scheduling at equal compute.",
+      "lean": [
+        "graphAwarePortfolioGainConjecture"
+      ],
+      "role": "design question or empirical conjecture, not a mathematical closure claim"
+    },
+    {
+      "label": "conj:engineering-complementarity",
+      "paper_line": 208,
+      "kind": "empirical-conjecture",
+      "title": "Engineering complementarity",
+      "basic_idea": "Generation improvements should have larger returns when verification and composition interfaces are predeclared.",
+      "lean": [
+        "engineeringComplementarityConjecture"
+      ],
+      "role": "design question or empirical conjecture, not a mathematical closure claim"
+    }
+  ]
+}

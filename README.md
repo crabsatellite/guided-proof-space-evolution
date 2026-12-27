@@ -1,40 +1,21 @@
 # Guided Proof-Space Evolution
 
-This repository contains the public manuscript and Lean 4 proof source for:
+An accepted proof can be short yet receive no probability from a proposal method. This edition separates word length from code rank, gives a computable bounded scan and supplies a concrete undecidable verifier. It also treats adaptive search, the cost of a reserve and the allocation of trials between two required steps.
 
-> Alex Chengyu Li, *Guided Proof-Space Evolution: Finite Proof Radius and
-> Completeness-Preserving Resource Allocation for AI-Assisted Mathematics*
-> (August 2026).
+[Paper and archive history](https://doi.org/10.5281/zenodo.21996987)
 
-## Contents
+## Reproduce the checks
 
-- `paper/guided_proof_space_evolution.tex`: manuscript source.
-- `paper/references.bib`: manuscript bibliography.
-- `paper/Li_Guided_Proof_Space_Evolution_2026.pdf`: current public PDF.
-- `lean4/ProofSearchControl/`: Lean 4 source for the formal results.
-- `lean4/ProofSearchControl/TheoremMap.lean`: checks the declarations
-  corresponding to the manuscript's formal statements.
-- `lean4/ProofSearchControl/AxiomAudit.lean`: reports the logical dependencies
-  of the publication theorems.
+Start from the lean4 directory in this edition. Install the Lean version selected by lean-toolchain and leave the revisions in lake-manifest.json unchanged.
 
-## Build the Lean proof
-
-Use the pinned toolchain and dependency manifest:
-
-```powershell
-cd lean4
+```
 lake exe cache get
-lake build ProofSearchControl.Root
-lake build ProofSearchControl.TheoremMap ProofSearchControl.AxiomAudit
-lake env lean ProofSearchControl/AxiomAudit.lean
+lake build ProofSearchControl.Root ProofSearchControl.TheoremMap ProofSearchControl.AxiomAudit
+lake env lean --trust=0 ProofSearchControl/AxiomAudit.lean
 ```
 
-Do not run `lake update`; `lake-manifest.json` pins the dependency revisions.
-The expected axiom surface is limited to `propext`, `Classical.choice`, and
-`Quot.sound`. The proof source contains no project axiom, `sorry`, `admit`,
-`native_decide`, or `Lean.ofReduceBool`.
+The root imports the proof modules. The theorem map checks the declaration names and the audit lists the dependencies of 65 results. The permitted foundations are propext, Classical.choice and Quot.sound. The halting example uses the Mathlib proof of fixed-input halting undecidability. The new project uses the default Lake directories.
 
-## Licensing
+Words are encoded in length-lexicographic order by shortlex. The wordRank helper reads the reversed list. Computability is on these natural-number encodings. The proof radius is measured in symbols. A reserve covers each provable target under continued trials with a conditional success floor. It need not find each particular proof. The cost calculation starts from a series of expected expenditures. See the manuscript for the probabilistic interpretation. The three research questions in the final section have no claimed machine proof.
 
-See `LICENSE.md`. Lean source and repository documentation are Apache-2.0; the
-manuscript source and PDF are CC BY 4.0.
+Code and documentation are under Apache-2.0. The paper is under CC BY 4.0. Historical releases retain their own manifests.

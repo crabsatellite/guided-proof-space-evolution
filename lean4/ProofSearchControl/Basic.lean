@@ -9,8 +9,9 @@ import Mathlib.Tactic
 /-!
 # Basic imports for Guided Proof-Space Evolution
 
-The project keeps all manuscript-original declarations under
-`ProofSearchControl.Paper`.
+The project intentionally keeps all manuscript-original declarations under
+`ProofSearchControl.Paper`. External published results, if ever consumed, must
+enter only through `ProofSearchControl.ReferenceGate`.
 -/
 
 namespace ProofSearchControl

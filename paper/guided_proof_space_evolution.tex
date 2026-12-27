@@ -1,978 +1,268 @@
-\documentclass[11pt]{article}
-
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,urlcolor=MidnightBlue,citecolor=MidnightBlue,linkcolor=MidnightBlue]{hyperref}
 \usepackage{enumitem}
-\usepackage{microtype}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[hidelinks]{hyperref}
-\usepackage{xcolor}
-
-\newtheorem{definition}{Definition}[section]
-\newtheorem{theorem}[definition]{Theorem}
-\newtheorem{proposition}[definition]{Proposition}
-\newtheorem{corollary}[definition]{Corollary}
-\newtheorem{principle}[definition]{Design Principle}
-\newtheorem{conjecture}[definition]{Conjecture}
-\newtheorem{remark}[definition]{Remark}
-
-\newcommand{\Reach}{\operatorname{Reach}}
-\newcommand{\Thm}{\operatorname{Thm}}
-\newcommand{\Verify}{\mathsf{Verify}}
-\newcommand{\E}{\mathbb{E}}
-\newcommand{\Prob}{\mathbb{P}}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\AND}{\mathbin{\wedge}}
+\newcommand{\X}{\mathbin{\oplus}}
+\newcommand{\sg}[1]{\mathsf{#1}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\dd}{\mathrm{d}}
+\usepackage{xurl}
+\usepackage{mathtools}
+\usepackage{fancyhdr}
+\definecolor{navy}{HTML}{153449}
+\definecolor{ink}{HTML}{10776E}
+\usepackage{titlesec}
+\setlength{\headheight}{15pt}
+\raggedbottom
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.75em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.75em}{}
 \newcommand{\ind}{\mathbf{1}}
-\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\blue}[1]{\textcolor{ink}{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Proof length and search probability}
+\fancyhead[R]{\small\sffamily\color{ink}A. C. Li}
+\fancyfoot[C]{\small\thepage}
 
-\title{Guided Proof-Space Evolution:\\
-Finite Proof Radius and Completeness-Preserving Resource Allocation\\
-for AI-Assisted Mathematics}
-
-\ifdefined\anonymousmode
-  \author{Anonymous Author}
-\else
-  \author{Alex Chengyu Li\\
-  \small GenAI Architect; Independent Researcher, Tokyo, Japan\\
-  \small \texttt{cl7076@nyu.edu}}
-\fi
-\date{August 2026}
-
+\usepackage{array}
+\usepackage{graphicx}
 \begin{document}
+\title{\color{navy}\bfseries Guided Proof-Space Evolution\\[4pt]\large Proof Length, Search Probability and the Cost of Keeping a Reserve}
+\author{Alex Chengyu Li\\[-1pt]\small\href{https://orcid.org/0009-0008-4516-8946}{ORCID 0009-0008-4516-8946}}
+\date{December 27, 2026}
 \maketitle
-
 \begin{abstract}
-A theorem provable in a declared machine-checkable system has a finite proof
-code.  Exhaustive search therefore has a finite target radius on every positive
-instance.  Yet when the theorem set is undecidable, no computable uniform bound
-reveals that radius in advance.  This tension creates the operational problem
-for AI-assisted mathematics: within a fixed proof system, guidance cannot
-change which proof objects are valid, but it can change by exponential factors
-how much probability and compute reach them.
-
-This paper develops a proof-search control plane for that problem.  A complete
-proposal protocol induces probability mass on candidate proof objects.  We
-define a target's policy-relative distance as the negative logarithm of the
-total mass assigned to its valid proofs.  Under independent verifier-guided
-sampling, expected candidate count is the inverse of that proof mass.  A unit
-reduction in distance therefore yields a multiplicative search gain.  Human
-judgment, language-model guidance, route selection, and tool choice enter as
-probability redistribution, not as evidentiary authority.
-
-To prevent guidance from deleting the only valid route, we mix an arbitrary
-adaptive policy with a support-complete search process.  This
-\emph{completeness reserve} preserves almost-sure discovery of every finite
-proof and gives an explicit overhead bound; we also prove a deterministic
-dovetailing analogue.  We then lift the model from one target to a portfolio of
-typed claims and heterogeneous tools.  The scheduler values an action by its
-probability of earning a proof edge, its downstream reachability gain, and its
-generation, verification, transport, and composition costs.  For a homogeneous
-conjunctive route, an exact one-unit allocation law shows that moving one
-attempt from an edge with at least two more attempts to the less-funded edge
-strictly increases closure probability.  Candidate artifacts change no
-mathematical reachability until adequate checking and exact claim binding make
-their edges admissible.
-
-The resulting control plane is completeness-preserving and
-verification-cost-aware.  Its central object is not an isolated proof tree but
-the policy that converts heterogeneous search into earned, portfolio-level
-reachability.  The framework composes universal search, neural guidance,
-claim-bound checking, and proof engineering while preserving their distinct
-guarantees.
+A proof checker can accept a short answer that a search program never tries. How much work should the program reserve for alternatives to its current best guess? We separate the length of a shortest proof from the chance of proposing any accepted proof. We order words by length and then alphabetically. In this encoding, a computable upper bound on proof length yields a decision procedure. A checker based on bounded simulation shows why such a bound can fail. For adaptive search we derive a waiting-time bound from the conditional probability of success after earlier failures. For a route that needs two separate results we calculate the exact gain from moving one attempt between them. A graph of checked dependencies records which results can be used across targets. We distinguish the search guarantees from empirical questions about how well a particular system estimates the quantities it needs.
 \end{abstract}
 
-\section{Introduction}
+\section{A short proof that never appears}
 
-AI systems can now generate proof sketches, tactic sequences, programs,
-conjectures, counterexamples, and formal fragments at a rate that changes the
-organization of mathematical work.  Formal theorem provers increasingly pair
-a learned proposal policy with a verifier.  AlphaProof makes this separation
-explicit: a policy and value network guide an AND--OR tree search inside Lean;
-distributed actors receive adaptive compute budgets; and kernel-verified
-outcomes feed back into training
-\citep{hubert2025alphaproof}.  Recent systems extend the loop to iterative
-conjecturing and proving \citep{dong2025stp}, natural-language research agents
-\citep{feng2026aletheia}, and large-scale formal attacks on open problems
-\citep{tsoukalas2026formalresearch}.
+Imagine a checker that accepts two binary strings, $10$ and $111111$, for the same question. A search program always tries strings beginning with zero. It may generate thousands of different strings without finding either answer. Now let it spend every tenth attempt on the next string in the list
 
-These systems make a resource question unavoidable.  Consider a research
-architecture attacking many mathematical targets in parallel.  Each target
-may admit several routes---sieve, geometric, spectral, probabilistic, or
-computational---and several tools, including language models, computer
-algebra, SAT or SMT solvers, specialized domain engines, and proof assistants.
-Expert judgment may favor one route, but that judgment should change its
-weight rather than silently erase every alternative.  A failed search should
-lower confidence in the route that failed, not become evidence that the target
-is false.  Likewise, a fast exploratory engine should remain usable without
-turning its unchecked output into a mathematical premise.
-
-The central problem is therefore not merely to generate more candidates.  It
-is to allocate finite resources over targets, routes, and tools while
-preserving three different properties:
-
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \emph{search coverage}: a finite valid proof should not become
-        permanently unreachable because a learned policy assigns its route
-        zero attention;
-  \item \emph{evidentiary soundness}: a candidate should change mathematical
-        status only after an adequate, independently checkable procedure has
-        accepted the exact object consumed downstream;
-  \item \emph{economic composability}: search should account for the cost of
-        verifying, transporting, and composing its outputs, not only for the
-        cost of generating them.
-\end{enumerate}
-
-The Build Thesis distinguishes structural enablement from the infrastructure
-that operationalizes it \citep{li2026build}.  Proof Engine Infrastructure
-supplies a typed claim graph in which only earned evidence-bearing edges derive
-closure \citep{li2026proofengine}.  The claim-level verification framework
-binds each claim to its object, checker, scope, residual assumptions, and
-version \citep{li2026auditable}; the mathematical-engineering account adds
-dependency closure, resource profiles, and downstream bottlenecks
-\citep{li2026engineering}.  Taking those components as fixed interfaces, this
-paper adds the active layer they leave open: how to allocate generation effort
-before a candidate reaches an evidentiary gate.
-
-The paper makes five contributions.
-
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item It separates the finite proof radius of a positive instance from the
-        impossibility of a computable uniform radius bound.  These elementary
-        results serve as boundary conditions rather than novelty claims.
-  \item It defines \emph{proof mass} and \emph{policy-relative proof distance}
-        for verifier-guided generation, making the value of guidance an exact
-        multiplicative change in expected search work.
-  \item It proves a completeness-preservation result for an arbitrary adaptive
-        guided policy mixed with a support-complete baseline, together with a
-        deterministic dovetailing analogue and a finite-portfolio corollary.
-  \item It defines a proof-search control plane over an earned-claim hypergraph
-        and proves an exact pairwise budget-balancing theorem for homogeneous
-        AND routes, connecting local search response to graph-level closure.
-  \item It extends the resource objective from generation cost to the total
-        cost of producing independently checkable, semantically bound, and
-        composable proof edges.
-\end{enumerate}
-
-Sections~2--4 establish the formal search boundary, policy-relative distance,
-and completeness reserve.  Section~5 lifts these objects to earned-claim
-hypergraphs and proves the allocation theorem.  Section~6 integrates
-heterogeneous tools and verification boundaries.  Sections~7--10 derive system
-implications, evaluation criteria, prior-work distinctions, and scope limits.
-
-\section{The Formal Boundary: Finite Positive Radius, No Uniform Cutoff}
-
-We begin with the minimal formal structure needed by the later control model.
-The claims in this section are classical consequences of effective proof
-checking, recursive enumerability, and undecidability
-\citep{church1936,turing1936,dean2025difficulty}.  Their role is to identify
-exactly what a search architecture may and may not guarantee.
-
-\begin{definition}[Machine-checkable proof system]\label{def:machine-checkable}
-Let $\Sigma$ be a finite alphabet.  A machine-checkable proof system $T$ is
-represented here by a total decidable relation
 \[
-  \Verify_T(p,\varphi)\in\{0,1\},
-  \qquad p,\varphi\in\Sigma^*.
+ \varnothing,\ 0,\ 1,\ 00,\ 01,\ 10,\ 11,\ \ldots
 \]
-The theorem set is
-\[
-  \Thm(T)=\{\varphi:\exists p\;\Verify_T(p,\varphi)=1\}.
-\]
-The proof code $p$ may encode a linear derivation, a proof tree, a DAG with
-shared lemmas, a certificate, or any finite artifact accepted by the declared
-checker.
-\end{definition}
 
-\begin{definition}[Proof radius]\label{def:proof-radius}
-For a target $\varphi$, define its proof radius relative to $T$ and the chosen
-encoding by
-\[
-  R_T(\varphi)=
-  \min\{\,|p|:\Verify_T(p,\varphi)=1\,\},
-\]
-with $R_T(\varphi)=\infty$ when no such proof code exists.
-\end{definition}
+Here $\varnothing$ denotes the empty string. The sixth reserved attempt succeeds, so the overall search needs at most sixty attempts. The checker and its shortest answer have stayed the same. The evolving object here is the distribution or sequence of proposed answers.
 
-\begin{theorem}[Finite positive radius]
-\label{thm:finite-radius}
-If $\varphi\in\Thm(T)$, then $R_T(\varphi)<\infty$.  Length-lexicographic
-enumeration returns a shortest proof after checking at most
+A second change matters when a proof has several parts. Suppose two lemmas are both necessary, each attempt succeeds independently with probability one half, and four attempts are available. One attempt on the first lemma and three on the second give a probability $7/16$ of obtaining both. Two attempts on each give $9/16$. This gain of $1/8$ is an instance of the allocation formula below. If either lemma alone sufficed, the same calculation would use a different event.
+
+Generative provers construct mathematical expressions \cite{polu2020}, and retrieval can supply premises for the next proof step \cite{yang2023leandojo}. A change in either component can shift the distribution of complete answers. A decision problem is undecidable when no algorithm halts on every input and always returns the correct yes or no answer. Classical undecidability results \cite{church1936,turing1936} and the discussion of mathematical difficulty by Dean and Naibo \cite{dean2025difficulty} motivate a separate question about what even an ideal scheduling rule could guarantee. We address that question first, then turn to the cost of a reserve and to the allocation of attempts across dependencies.
+
+\section{From strings to a finite search}
+
+\paragraph{The checker.}\label{def:machine-checkable}
+Fix an alphabet with $b\ge1$ ordered symbols, numbered from zero. List all finite words in order of length and break ties in dictionary order. We call this order shortlex. The rank starts at zero. The empty word has rank zero. Appending a digit $a$ to a word of rank $p$ gives rank $1+a+bp$. A nonzero rank $n$ recovers its last digit and prefix rank as the remainder and quotient of $n-1$ divided by $b$. The quotient is smaller than $n$, so decoding terminates. These two operations give inverse effective encodings. Throughout, computability on words means computability on their ranks.
+
+A system $T$ has a total computable Boolean verifier $V(p,x)$ on proof and target ranks. An accepted word may describe a derivation, a certificate or a sequence of tactics. A target $x$ is provable when $V(p,x)=1$ for some $p$. Write $C_b(r)$ for the number of words through length $r$. Then
+
 \[
-  \sum_{k=0}^{R_T(\varphi)}|\Sigma|^k
-  =\frac{|\Sigma|^{R_T(\varphi)+1}-1}{|\Sigma|-1}
+ C_b(0)=1,\qquad C_b(r+1)=1+bC_b(r),\qquad
+ C_b(r)=\sum_{k=0}^r b^k.
 \]
-candidate strings when $|\Sigma|>1$.
+
+In fact, extending the first $C_b(r)$ words by every possible last digit produces exactly the consecutive positive ranks through $bC_b(r)$. Including the empty word proves by induction that a word has length at most $r$ precisely when its rank is below $C_b(r)$. For example, the ranks of words of length one in a binary alphabet are one and two.
+
+\paragraph{Radius.}\label{def:proof-radius}
+Let $R_T(x)$ be the least length of an accepted word for $x$, with value $\infty$ if there is none. In the opening example the first accepted rank is five and its length is two.
+
+\begin{theorem}\label{thm:finite-radius}
+For any provable target, scanning ranks in order reaches a shortest proof in at most $C_b(R_T(x))$ tests. For $b>1$ this count is $(b^{R_T(x)+1}-1)/(b-1)$.
 \end{theorem}
 
 \begin{proof}
-Provability supplies at least one finite proof code, so the nonempty set of its
-lengths has a least element.  There are only finitely many strings up to that
-length.  A total verifier checks them one by one, and length ordering makes the
-first accepted code shortest under the declared encoding.
+The accepted ranks form a nonempty subset of the natural numbers. Its least element $p$ has minimal length by the rank calculation. The scan uses $p+1$ tests, and $p<C_b(R_T(x))$. Summing the geometric progression gives the formula.
 \end{proof}
 
-Unlike the metaphor of an infinite library containing every finite text,
-Theorem~\ref{thm:finite-radius} gives a target-conditioned procedure with a
-decidable acceptance test and a finite certificate at termination.  It does
-not give a feasible algorithm.  The bound is exponential in an unknown radius
-and says nothing about whether the required work fits within physical
-resources.
-
-\begin{proposition}[No computable uniform proof-radius bound]
-\label{prop:no-bound}
-Suppose $\Thm(T)$ is undecidable.  There is no total computable function
-$B:\Sigma^*\to\mathbb N$ such that
-\[
-  \varphi\in\Thm(T)\quad\Longrightarrow\quad R_T(\varphi)\leq B(\varphi)
-\]
-for every target $\varphi$.
+\begin{proposition}\label{prop:no-bound}
+If provability for $T$ is undecidable, there is no total computable $B$ satisfying $R_T(x)\le B(x)$ on all provable targets. The same holds for a bound computed from the target length.
 \end{proposition}
 
 \begin{proof}
-If $B$ existed, compute $B(\varphi)$ and check every proof code of length at
-most that value.  Acceptance would decide that $\varphi$ is a theorem; failure
-of all candidates would decide that it is not.  This would decide
-$\Thm(T)$, contradicting the hypothesis.
+For input $x$, compute $c=C_b(B(x))$ by the recurrence. Begin with a false flag. For $j=0,\ldots,c-1$, set it to true if $V(j,x)=1$, and otherwise retain it. This bounded recursion on computable functions is computable. After $j$ tests the flag is true just when some rank below $j$ was accepted, by induction. The assumed bound makes the final flag a decider for provability. For the length-only claim, compute the length from the target rank by decoding, then compose.
 \end{proof}
 
-The same argument rules out a computable bound depending only on statement
-length.  Every positive instance therefore has a finite target radius, but no
-general procedure announces a sufficient cutoff before search.  Proof length
-also depends strongly on the chosen formal system, as Gödelian speed-up results
-show \citep{godel1936}.  Proof complexity studies this system-relative
-efficiency directly \citep{cookreckhow1979}.
+A concrete verifier illustrates the force of the premise. Decode $x$ as a program using the natural-number numbering of partial recursive programs. Accept proof rank $p$ when a simulation with fuel $p$ returns a value on input zero. Bounded simulation is computable. A program halts on zero precisely when some finite fuel suffices. Deciding provability would therefore decide the halting problem. The Lean construction uses the bounded evaluator in Mathlib and its theorem on halting at a fixed input. To decide all targets one needs an effective procedure. Choosing the least index on positive instances by classical logic leaves this requirement open.
 
-\begin{remark}[Radius is representation-relative]
-A derived lemma can be installed as a reusable named component and then cited
-in one local step.  This does not add a new mathematical consequence, but it
-can collapse local proof length.  A research architecture must therefore
-distinguish local citation distance from the transitive cost of producing,
-checking, and maintaining the cited component.  The claim graph introduced
-below charges the latter rather than treating a name as free mathematical
-progress.
-\end{remark}
+\section{Waiting for a proof}
 
-Three boundaries follow.  First, a true but $T$-unprovable target has infinite
-radius relative to $T$; additional compute cannot close it.  Second, a failed
-search does not reveal whether the current radius is enormous or infinite.
-Third, changing the language, definitions, library, or admissible tools changes
-the search geometry.  Guidance should therefore be evaluated relative to a
-declared system and resource horizon, not as an intrinsic measure of
-mathematical truth.
+\paragraph{A distribution on complete answers.}\label{def:proof-mass}
+Fix a target $x$. Each attempt outputs one finite code, checked once. For a protocol with probability mass function $\pi$ on the codes, write
 
-\section{Guidance as Probability Redistribution}
-
-Exhaustive enumeration treats candidate codes uniformly.  LLM-guided theorem
-proving instead uses a learned proposal distribution.  Guidance therefore
-changes where search probability goes, while the verifier continues to decide
-which candidates are valid.
-
-Fix a target $\varphi$ and a protocol for one budgeted attempt.  The protocol
-may run a tactic tree, call tools, or construct auxiliary lemmas.  Encode its
-final finite output as a candidate $p$, treating timeouts and abandoned
-attempts as rejecting outcomes.  In what follows, $\pi$ denotes this complete
-proposal protocol---not the language model alone---and $\mu_\pi$ is its output
-distribution.
-
-\begin{definition}[Proof mass and policy-relative distance]\label{def:proof-mass}
-The valid-proof set, proof mass, and policy-relative proof distance are
 \[
-\begin{aligned}
-  \mathcal P_T(\varphi)
-    &=\{p:\Verify_T(p,\varphi)=1\},\\
-  M_\pi(\varphi)
-    &=\sum_{p\in\mathcal P_T(\varphi)}\mu_\pi(p),\\
-  D_\pi(\varphi)
-    &=-\log M_\pi(\varphi),
-\end{aligned}
-\]
-with $D_\pi(\varphi)=\infty$ when $M_\pi(\varphi)=0$.
-\end{definition}
-
-The definition sums over all accepted proof objects, not only a single
-canonical proof.  A policy can therefore improve by concentrating on one good
-route or by distributing mass across several independent routes.
-
-\begin{proposition}[Verifier-guided hitting law]
-\label{prop:hitting}
-Run independent attempts from a fixed policy $\pi$ and verify every output.
-If $M=M_\pi(\varphi)>0$, then the number $N$ of attempts through the first valid
-proof is geometric:
-\[
-  \E[N]=\frac{1}{M},
-  \qquad
-  \Prob(N>n)=(1-M)^n\leq e^{-nM}.
-\]
-Consequently, $n\geq \log(1/\delta)/M$ attempts suffice for success probability
-at least $1-\delta$.
-\end{proposition}
-
-\begin{proof}
-Each attempt succeeds exactly when its output lies in
-$\mathcal P_T(\varphi)$, an event of probability $M$.  The claims are the
-standard geometric-distribution identities and the inequality
-$1-M\leq e^{-M}$.
-\end{proof}
-
-\begin{proposition}[Cost-aware hitting law]
-\label{prop:cost-hitting}
-Let $(C_j,S_j)$ be independent, identically distributed pairs of attempt cost
-and success indicator.  Assume $0<M=\Prob(S_j=1)$ and
-$\E[C_j]<\infty$.  Cost may still be correlated with success within an
-attempt.  If $N$ is the first successful attempt, then
-\[
-  \E\!\left[\sum_{j=1}^{N}C_j\right]
-  =\frac{\E[C_1]}{M}.
-\]
-\end{proposition}
-
-\begin{proof}
-The expected total equals the expected successful-attempt cost plus the
-expected number $(1-M)/M$ of failures times the expected failure cost:
-\[
- \E[C\mid S=1]
- +\frac{1-M}{M}\E[C\mid S=0]
- =\frac{\E[C]}{M}.
-\]
-\end{proof}
-
-Now suppose a sequential protocol generates a proof path
-$\rho=(a_1,\ldots,a_L)$ through states $s_1,\ldots,s_L$.  Its path probability
-and path surprisal are
-\[
-  \mu_\pi(\rho)=\prod_{j=1}^{L}\pi(a_j\mid s_j),
-  \qquad
-  d_\pi(\rho)=-\sum_{j=1}^{L}\log\pi(a_j\mid s_j).
-\]
-If this path dominates the target's proof mass, the expected attempt count is
-approximately $e^{d_\pi(\rho)}$.  Uniform search with effective branching
-factor $b$ gives $d=L\log b$, recovering the familiar $b^L$ explosion.  Proof
-length alone is therefore an incomplete search distance.  A longer proof with
-substantial policy mass may be easier to discover than a short proof whose
-essential construction receives almost none.
-
-\begin{corollary}[Multiplicative value of guidance]
-\label{cor:guidance}
-For two fixed policies with positive proof masses, define the guidance gain
-from $\pi$ to $\pi'$ by
-\[
-  G(\pi\to\pi';\varphi)
-  =D_\pi(\varphi)-D_{\pi'}(\varphi)
-  =\log\frac{M_{\pi'}(\varphi)}{M_\pi(\varphi)}.
-\]
-Then
-\[
-  \frac{\E[N_\pi]}{\E[N_{\pi'}]}=e^G.
-\]
-Measured in bits, $G/\log 2$ is the base-two reduction in effective search
-work.
-\end{corollary}
-
-This identifies a sharper model-training objective than single-step tactic
-accuracy.  What matters for end-to-end discovery is the total mass retained on
-at least one complete valid proof.  A locally plausible policy can still have
-infinite target distance if one necessary action receives zero support.
-
-\section{Completeness-Preserving Guided Search}
-
-Guidance is valuable because uniform enumeration is expensive.  Guidance is
-dangerous because a learned or human-weighted policy can permanently prune the
-only valid route.  The remedy is not to abandon guidance, but to separate a
-high-throughput guided lane from a small completeness reserve.
-
-\begin{definition}[Support-complete baseline]\label{def:support-complete}
-A family of attempt policies $\pi^{\mathrm f}_\varphi$ is support-complete for
-$T$ if
-\[
-  \varphi\in\Thm(T)
-  \quad\Longrightarrow\quad
-  M_{\pi^{\mathrm f}_\varphi}(\varphi)>0.
-\]
-One construction samples a proof-code length from a full-support distribution,
-samples uniformly at that length, and invokes $\Verify_T$.  A deterministic
-alternative dovetails the length-lexicographic enumeration of
-Theorem~\ref{thm:finite-radius}.
-\end{definition}
-
-Let $\pi^{\mathrm g}_{t,\varphi}$ be any adaptive guided policy at attempt $t$.
-It may depend on human advice, model updates, prior failures, retrieved
-literature, claim-graph state, and tool feedback.  For fixed
-$\varepsilon\in(0,1]$, define
-\[
-  \pi_{t,\varphi}^{\varepsilon}
-  =(1-\varepsilon)\pi^{\mathrm g}_{t,\varphi}
-   +\varepsilon\pi^{\mathrm f}_\varphi.
+ M_\pi(x)=\sum_{p:V(p,x)=1}\pi(p),\qquad
+ D_\pi(x)=\begin{cases}-\log M_\pi(x)&M_\pi(x)>0,\\
+                         +\infty&M_\pi(x)=0.\end{cases}
 \]
 
-\begin{theorem}[Completeness preservation under arbitrary adaptive guidance]
-\label{thm:fair-mixture}
-Let $\varphi\in\Thm(T)$, and write
-$m_{\mathrm f}=M_{\pi^{\mathrm f}_\varphi}(\varphi)>0$.  At each attempt,
-select the support-complete lane independently with probability
-$\varepsilon>0$; otherwise use an arbitrary history-dependent guided lane.
-Then
+Call $M$ the proof mass and $D$ the search distance. Logarithms are natural. The mass includes all accepted codes, so moving probability from one accepted code to another leaves the distance unchanged. When a stop without an answer is possible, the experimenter must specify how it enters the sample. One can add a separate rejected symbol and count it as an attempt. The code-only probability model here uses completed proposals.
+
+\paragraph{Independent attempts.}\label{prop:hitting}
+Let $N$ be the number of attempts through the first success. For independent draws of common mass $M>0$, all of the first $n$ must fail for $N>n$. Thus $\Pr(N>n)=(1-M)^n\le\exp(-nM)$, using $1-M\le\exp(-M)$. Summing over $n\ge0$ gives $\E N=1/M$. For $M=0$ every finite prefix fails with probability one.
+
+\paragraph{Cost through success.}\label{prop:cost-hitting}
+Take $M>0$. Suppose the pairs of costs and outcomes are independent and identically distributed across attempts. A cost $C_j$ is nonnegative and has finite mean $c$. It may depend on the outcome of its own attempt. Since reaching attempt $j$ depends only on earlier attempts, summing the nonnegative expenditures gives
+
 \[
-  \Prob(\text{no valid proof in the first }n\text{ attempts})
-  \leq(1-\varepsilon m_{\mathrm f})^n,
+ \E\sum_{j=1}^{N} C_j
+   =\sum_{j\ge1}\E[C_j\mathbf{1}_{N\ge j}]
+   =\sum_{j\ge1}c(1-M)^{j-1}=\frac cM.
 \]
-so a valid proof is found almost surely and
-\[
-  \E[N]\leq\frac{1}{\varepsilon m_{\mathrm f}}.
-\]
-The guided policy may change without restriction and may itself assign zero
-mass to every valid proof.
+
+This proof includes $M=1$, when there is no failure cost to estimate. If $0<M<1$, let $c_s,c_f$ be the two conditional means. Then $c/M=c_s+(1-M)c_f/M$. A policy can reduce the number of proposals and still increase the expected cost by spending more on each proposal.
+
+\paragraph{Gain from guidance.}\label{cor:guidance}
+For positive masses the change $G=D_{\rm old}-D_{\rm new}$ equals $\log(M_{\rm new}/M_{\rm old})$. With independent draws from each fixed distribution, the ratio of the old expected number of attempts to the new one is $\exp(G)$. The chance of one particular path through a proof tree can be computed by multiplying conditional branch probabilities, including termination. A change in that product has the stated effect on waiting time only to the extent that it changes the total accepted mass.
+
+\section{Keeping an alternative available}
+
+\paragraph{Baseline coverage.}\label{def:support-complete}
+A baseline distribution for each target has coverage if it assigns positive mass to the set of accepted codes whenever that set is nonempty. For instance, draw a length from a distribution positive at every length and then choose a word uniformly at that length. A weaker construction might always find the first of two proofs and never the second. It would still cover the target.
+
+\begin{theorem}\label{thm:fair-mixture}
+Fix a provable target and a baseline of mass $m>0$. Continue after every finite sequence of misses. On each attempt, conditional on the entire history of misses so far, reserve probability $\varepsilon\in(0,1]$ for a fresh draw from the same baseline. The other channel may use that history arbitrarily. The probability of missing through attempt $n$ is at most $(1-\varepsilon m)^n$. The search finds a proof almost surely and $\E N\le1/(\varepsilon m)$.
 \end{theorem}
 
 \begin{proof}
-Conditioned on any previous history without success, the next attempt succeeds
-with probability at least $\varepsilon m_{\mathrm f}$ through the baseline
-lane.  Multiplying the conditional failure bounds gives the displayed
-inequality.  The tail tends to zero, and summing it gives the expectation
-bound.
+Write $S_n=\Pr(N>n)$, so $S_0=1$. When $S_n>0$, average the guided distribution over histories conditional on these misses. Its mass $g_n$ is nonnegative. The conditional hit probability is $h_n=(1-\varepsilon)g_n+\varepsilon m$. Therefore $S_{n+1}=S_n(1-h_n)$. If $S_n=0$, every subsequent tail probability is zero and any choice of the guided distribution gives the recurrence. Induction gives the bound, which tends to zero. Summing the tails proves the expectation bound.
 \end{proof}
 
-\begin{corollary}[Distance overhead of the completeness reserve]\label{cor:reserve-distance}
-For a fixed guided policy $\pi^{\mathrm g}$,
+Freshness matters. If the baseline draws one code at the start and repeats it whenever selected, a first bad draw can prevent all future success. Independent choices of channel would not repair that dependence. Conversely, a guided channel that enumerates the words on its own needs no reserve.
+
+\paragraph{Distance cost.}\label{cor:reserve-distance}
+For a fixed guided distribution, the mixed mass is at least $\varepsilon m$. Its distance is at most $-\log m-\log\varepsilon$. This bound compares the mixture with the baseline. Comparison with an excellent guided policy could give a very different answer.
+
+\paragraph{A deterministic schedule.}\label{prop:dovetail}
+Let $W(t)$ count the baseline checks made in the first $t$ slots, in shortlex order. Suppose $W(t+q)\ge W(t)+1$ for a positive integer $q$ and every $t$. Induction gives $W(qn)\ge n$. A proof reached at the $n$th baseline check is thus reached by slot $qn$ even if the intervening proposals all fail. The unit here is a slot. No common wall-clock duration is assumed.
+
+\paragraph{Several targets.}\label{cor:finite-portfolio}
+Apply this argument to each target with its own $q$. More generally, it suffices that the number of shortlex baseline checks for each target grows without bound, since some finite prefix then includes its least accepted rank whenever one exists. For a finite set of provable targets the maximum of these finitely many discovery slots is finite.
+
+\section{Which proof step should receive the next attempt?}
+
+\paragraph{A graph of checked steps.}\label{def:earned-graph}
+A proof of one intermediate statement can serve several targets. We use a finite set of starting statements and a finite set of checked rules, as in the claim-graph approach to verification \cite{li2026proofengine}. A rule has a set of inputs and a single output. Begin with the starting statements. At each round keep all current statements and add the output of each rule whose inputs are all present. A statement is reachable if it occurs after finitely many rounds. Monotonicity follows from keeping the current set. If each input to a checked rule is reachable, take the largest of their finitely many arrival rounds, or zero for an empty input set. One more round adds the output.
+
+\paragraph{An action.}\label{def:control-action}
+An action specifies a target, a proposed rule, a route, a tool and a test for accepting the result. For example, a solver can suggest a bound and a proof assistant can check the argument that turns that bound into the required inequality. Until that argument is checked, the proposed rule remains outside the graph used for reachability.
+
+\paragraph{A scheduling proposal.}\label{prn:closure-aware}
+Suppose a team values each newly reachable target and keeps a probability estimate $p(B)$ of completing an action within budget $B$. An illustrative allocation might give a shared lemma $60\%$ of the available slots, a second route $25\%$ and the reserve $15\%$. To revise these shares, let $v$ denote the estimated increase in reachable value conditional on success and $c>0$ the expected total cost. An index $vp(B)/c+u$ includes an exploration bonus $u$ to pay for trying poorly measured actions. It favors a shared lemma when that lemma unlocks several targets. It can miss a pair of useful steps that individually unlock nothing. We therefore examine a case in which the pair can be priced together.
+
+\subsection{Two necessary steps}
+
+\paragraph{The response curve.}\label{def:and-response}
+Suppose each attempt on either step fails with the same probability $q$, with $0<q<1$. Fix the number of attempts before seeing any outcomes. The attempt outcomes are mutually independent. Their joint vector is independent of the event that all remaining requirements are met. Let $R$ be the probability of this last event. With $a$ and $b$ attempts on the two steps, the chance of completing the route is
+
 \[
-  M_{(1-\varepsilon)\pi^{\mathrm g}+\varepsilon\pi^{\mathrm f}}(\varphi)
-  \geq \varepsilon M_{\pi^{\mathrm f}}(\varphi),
+ F(a,b)=R(1-q^a)(1-q^b).
 \]
-hence
+
+\begin{theorem}\label{thm:and-balance-identity}
+If $b=a+d+2$ with $d\ge0$ an integer, transferring one attempt from the second step to the first changes the probability by
+
 \[
-  D_{(1-\varepsilon)\pi^{\mathrm g}+\varepsilon\pi^{\mathrm f}}(\varphi)
-  \leq D_{\pi^{\mathrm f}}(\varphi)-\log\varepsilon.
-\]
-The completeness insurance costs at most a factor $1/\varepsilon$ relative to
-the baseline guarantee and can be much faster when guidance is useful.
-\end{corollary}
-
-The almost-sure conclusion is not a finite physical-time promise.  It assumes
-that attempts continue, that the proof is expressible in the covered system,
-and that the declared verifier and tools remain available.  Its significance
-is architectural: adaptive weighting need not trade away asymptotic coverage.
-
-\begin{proposition}[Deterministic dovetailing guarantee]
-\label{prop:dovetail}
-Let a deterministic baseline enumerator find a proof after $N_{\mathrm f}$ of
-its own steps.  If a mixed scheduler allocates at least one baseline step in
-every block of $q$ total steps, then the proof is found within
-$qN_{\mathrm f}$ total steps, regardless of all guided work between baseline
-steps.
-\end{proposition}
-
-\begin{proof}
-After $qN_{\mathrm f}$ total steps the scheduler has executed at least
-$N_{\mathrm f}$ baseline steps, including the accepting one.
-\end{proof}
-
-\begin{corollary}[Finite target portfolio]\label{cor:finite-portfolio}
-Consider finitely many active targets $\varphi_1,\ldots,\varphi_n$.  Assign each
-target a positive completeness weight $w_i$ with $\sum_iw_i=1$, and reserve a
-positive total fraction $\varepsilon$ for a fair scheduler realizing those
-weights.  Every $T$-provable target receives unbounded cumulative baseline work
-and is eventually found.  Target weights change discovery latency, not the set
-of asymptotically covered positive instances.
-\end{corollary}
-
-Together, these results formalize the role of mathematical advice.  An expert may
-assign $60\%$ of guided compute to a sieve route, $25\%$ to a geometric route,
-and $15\%$ to computation.  The agent may update these guided-lane weights as
-evidence arrives, including setting one temporarily to zero.  Completeness is
-preserved exactly when the total mixed policy retains support through its fair
-lane; a guided-lane exclusion is therefore a priority decision, not a theorem
-about impossibility.
-
-\section{From a Single Proof Tree to an Earned-Claim Hypergraph}
-
-Single-target tactic search is only one part of a research architecture.
-Research portfolios also contain shared lemmas, alternative routes,
-conjunctive dependencies, heterogeneous artifacts, and intermediate results
-whose value lies in the downstream targets they unlock.
-
-\begin{definition}[Earned-claim graph]\label{def:earned-graph}
-At time $t$, let
-\[
-  \mathcal G_t=(\mathcal C,\mathcal E_t)
-\]
-be a typed directed hypergraph.  Each edge $e$ has a finite input set $I_e$, an
-output claim $o_e$, and an evidentiary state.  Given declared roots
-$R_0\subseteq\mathcal C$, only earned edges propagate reachability:
-\[
-  R_{k+1}=R_k\cup
-  \{o_e:e\in\mathcal E_t^{\mathrm{earned}},\ I_e\subseteq R_k\},
-  \qquad
-  \Reach(\mathcal G_t)=\bigcup_{k\geq0}R_k.
-\]
-Multiple incoming edges to one output have OR semantics; multiple inputs of
-one edge have AND semantics.
-\end{definition}
-
-This is the minimal portion of Proof Engine Infrastructure needed here
-\citep{li2026proofengine}.  A generated proof sketch, a solver log, or even a
-locally accepted artifact remains nonpropagating until the exact output claim,
-assumptions, coverage, and verification boundary satisfy the declared
-admissibility rule.  Search beliefs can move continuously; earned reachability
-moves only through checked transitions.
-
-\begin{definition}[Search-control action]\label{def:control-action}
-A control action is a tuple
-\[
-  \alpha=(i,e,r,m,b),
-\]
-Here $i$ identifies a target in the active portfolio; $e$ is an open claim
-edge; $r$ is a mathematical route; $m$ is a generation or analysis tool; and
-$b$ is the planned verification boundary.  The action may yield no progress,
-edge-relative negative evidence, a candidate artifact, or an artifact that
-passes the checks required to earn $e$.
-\end{definition}
-
-Provability alone is too coarse a scheduling prior.  A claim may be highly
-likely to be provable and still remain unreachable within any relevant budget.
-Instead, define the budgeted earned-closure distribution
-\[
-  F_{t,\alpha}(B)
-  =\Prob(
-     e\text{ becomes earned within additional budget }B
-     \mid \mathcal H_t,\mathcal G_t,\alpha),
-\]
-where $\mathcal H_t$ records human route assessments, previous attempts, tool
-behavior, and model state.  This distribution combines uncertainty about the
-route, proof radius, tool suitability, and verification cost.  It guides the
-scheduler; it never replaces evidence.
-
-Let $U(S)$ be a declared utility on reachable claim sets.  A simple terminal
-utility is
-\[
-  U(S)=\sum_i u_i\ind\{T_i\in S\},
-\]
-but intermediate claims may receive value for reducing a minimal open cut,
-serving several targets, or creating a reusable theorem component.  The
-realized reachability gain of an earned edge is
-\[
-  \Delta U_t(e)
-  =U(\Reach(\mathcal G_t\cup\{e\}))-U(\Reach(\mathcal G_t)).
-\]
-Before downstream premises are ready this immediate gain may be zero, so a
-practical scheduler also estimates potential gain through remaining cuts.
-
-\begin{principle}[Closure-aware resource allocation]\label{prn:closure-aware}
-Allocate guided resources using the probability that an action produces an
-earned edge within budget, the edge's expected downstream reachability value,
-and the total cost of making the output independently consumable.  Do not rank
-actions by candidate-generation rate alone.
-\end{principle}
-
-For an additional budget interval $\Delta B$, a heuristic index consistent
-with this principle is
-\[
-  I_t(\alpha;\Delta B)
-  =
-  \frac{
-    \widehat{\Delta U}_t(e)F_{t,\alpha}(\Delta B)
-  }{
-    \E[C_{\mathrm{gen}}+C_{\mathrm{verify}}+C_{\mathrm{transport}}
-       +C_{\mathrm{compose}}\mid\alpha]
-  }
-  +\beta_t\,\mathsf{Explore}_t(\alpha).
-\]
-The exploration term expresses epistemic value and prevents premature route
-collapse inside the guided lane; the separate completeness reserve protects
-formal coverage even when the learned index is wrong.
-
-The portfolio-level objective over a total budget $B$ is
-\[
-  \max_{\Pi}
-  \E_\Pi\!\left[U(\Reach(\mathcal G_B))\right]
-  -\lambda\E_\Pi[C_{\mathrm{total}}],
-\]
-subject to the completeness allocation and to the rule that only earned edges
-enter $\Reach$.  This is deliberately an objective, not a claim that all terms
-already admit reliable universal calibration.
-
-The graph exposes allocation effects that a list of independent theorem
-prompts cannot represent.  A difficult lemma on many target cuts may deserve
-more compute than an easy isolated theorem.  Two agents exploring distinct
-incoming edges may be valuable; two agents unknowingly repeating one route may
-not be.  A failure lowers the posterior of that route and records its
-obstruction, while other incoming edges to the same claim remain open.
-
-\subsection{An exact allocation law for a homogeneous AND route}
-\label{sec:and-allocation}
-
-The general objective does not itself determine an allocation rule.  The
-following tractable case does.  Consider two required edges of an AND route.
-Each independent attempt on either edge fails with the same probability
-$q\in[0,1]$.  After $n$ attempts, the edge has been earned with probability
-$1-q^n$.  Independence is explicit here: the model applies to fresh attempts
-without shared failure causes, not to proof search in general.
-
-\begin{definition}[Homogeneous edge and two-edge route response]\label{def:and-response}
-For $q\in\mathbb R$ and $n\in\mathbb N$, define
-\[
-  S_q(n)=1-q^n.
-\]
-For a nonnegative multiplier $R$ representing the already-funded remainder of
-the route, define
-\[
-  A_q(R;a,b)=R\,S_q(a)S_q(b).
-\]
-When $R$ is the product of the success probabilities of the other required
-edges, $A_q$ is the closure probability of the whole AND route.
-\end{definition}
-
-\begin{theorem}[One-unit balancing identity]\label{thm:and-balance-identity}
-For every $q,R\in\mathbb R$ and $a,d\in\mathbb N$,
-\[
-\begin{aligned}
- &A_q(R;a+1,a+d+1)-A_q(R;a,a+d+2)\\
- &\qquad =R\,q^a(1-q)(1-q^{d+1}).
-\end{aligned}
+ F(a+1,b-1)-F(a,b)=R q^a(1-q)(1-q^{d+1}).
 \]
 \end{theorem}
 
 \begin{proof}
-Expand both products.  The $q^{2a+d+2}$ terms cancel, and the two remaining
-differences factor as
-\[
-R(q^a-q^{a+1}-q^{a+d+1}+q^{a+d+2})
-=R\,q^a(1-q)(1-q^{d+1}).
-\]
+The constant terms and the terms in $q^{a+b}$ cancel. The remaining terms are $R(q^a+q^b-q^{a+1}-q^{b-1})$. Factor out $R q^a(1-q)$ and use $b-1-a=d+1$.
 \end{proof}
 
-\begin{theorem}[Strict improvement of an underfunded conjunct]\label{thm:and-balance-strict}
-If $R>0$, $0<q<1$, and one required edge has at least two more attempts than
-the other, transferring one attempt from the better-funded edge to the
-underfunded edge strictly increases AND-route closure probability while
-preserving total search budget.  Concretely, for all $a,d\in\mathbb N$,
-\[
-  A_q(R;a,a+d+2)<A_q(R;a+1,a+d+1).
-\]
-\end{theorem}
+\paragraph{Strict improvement.}\label{thm:and-balance-strict}
+For $R>0$ every factor is positive. If a required third step is impossible, $R=0$ and every allocation ties. In the opening example $R=1$, $q=1/2$, $a=1$ and $d=0$. The formula gives $1/8$.
 
-\begin{proof}
-Theorem~\ref{thm:and-balance-identity} gives the gain.  Each factor on its
-right-hand side is strictly positive: $R>0$, $q^a>0$, $1-q>0$, and
-$1-q^{d+1}>0$ because $d+1>0$ and $0<q<1$.
-\end{proof}
+\paragraph{Optimal split.}\label{cor:and-pairwise-balance}
+For a fixed total number of attempts and $R>0$, any maximizing pair differs by at most one. Otherwise a transfer in the appropriate direction improves it. A maximizer exists because the feasible splits are finite. Symmetry then gives optimality of both balanced splits when the total is odd. These comparisons also preserve total cost when each attempt costs the same. An adaptive rule that reallocates after early success has a different feasible set.
 
-\begin{corollary}[Pairwise balance of an optimal homogeneous AND allocation]
-\label{cor:and-pairwise-balance}
-Fix $R>0$ and $0<q<1$.  If $(a,b)$ maximizes $A_q(R;a,b)$ among all pairs of
-natural-number budgets with the same total $a+b$, then
-\[
-  a\leq b+1\qquad\text{and}\qquad b\leq a+1.
-\]
-Equivalently, an optimal pair differs by at most one attempt.
-\end{corollary}
+\section{What to measure in a proof search}
 
-\begin{proof}
-If, for example, $b\geq a+2$, write $b=a+d+2$.  Theorem
-\ref{thm:and-balance-strict} constructs the same-total allocation
-$(a+1,b-1)$ with strictly larger closure probability, contradicting
-optimality.  The other inequality is symmetric.
-\end{proof}
+\paragraph{Accounting for reuse.}\label{prn:proof-carrying}
+The expected benefit of an action depends on who can use its result. Count time spent generating, verifying, translating statements between representations and composing the final argument. A scheduler can trade the expected value of newly reachable targets against the sum of these costs. Keeping an explicit record of the user of each rule lets a team ask three empirical questions.
 
-The theorem is local, but its use is not limited to two-edge problems.  In a
-larger homogeneous AND route, $R$ is the product contributed by all other
-positively funded required edges.  Once those edges have positive success
-probability, no pairwise-optimal scheduler can give one conjunct at least two
-more attempts than another.  Heterogeneous hazards, shared failure modes, OR
-routes, and reusable cross-target producers require the fuller control model.
+\paragraph{Calibration.}\label{conj:guidance-calibration}
+With the checker and stopping rule fixed, does an estimated change in total accepted mass predict the change in attempts on fresh targets? Record censored searches as well as successful ones. A large gain on a favored path need not improve the prediction for the whole target.
 
-\section{Heterogeneous Tools and Verification Boundaries}
+\paragraph{Shared work.}\label{conj:graph-portfolio}
+At equal total expenditure, does scheduling by expected reachable value complete more weighted targets than scheduling each target separately? Compare portfolios with many shared dependencies against portfolios where few results are reusable.
 
-The control plane must not equate proof search with a single proof assistant.
-A high-frequency exploratory loop may use a domain-specific geometry engine,
-a rewriting system, a CAS, a SAT solver, executable search, or an LLM.  Lean,
-Isabelle, Coq, a small certificate checker, or direct witness validation may
-serve at different cut points.  Tool uniformity is not the invariant.  The
-checked object must instead be adequate for the exact claim and composable with
-its consumers.
+\paragraph{Complementarity.}\label{conj:engineering-complementarity}
+Does better guidance help more when the acceptance test and the next use of the intermediate result are specified in advance? Vary the guidance and the specification separately. Measure time to an accepted proof, including checks required after an intermediate statement changes. The allocation identity gives an exact benchmark in the independent two-step case. The empirical questions remain open.
 
-For a claim $C$ and verification boundary $b$, write $V_b(C)$ for the cost of
-independent checking.  For an edge $e$, write $K(e)$ for the cost of
-establishing that its checked inputs jointly support its exact output.  A
-target-supporting earned subgraph $\mathcal G_T$ has verification-composition
-cost
-\[
-  \sum_{C\in\mathcal C(\mathcal G_T)}V_{b(C)}(C)
-  +\sum_{e\in\mathcal E(\mathcal G_T)}K(e),
-\]
-following the graph-level objective in Proof Engine Infrastructure
-\citep{li2026proofengine}.  The present control plane adds the upstream cost of
-discovering those components and treats boundary choice as part of each search
-action.
+\paragraph{Evidence.} The \href{https://github.com/crabsatellite/guided-proof-space-evolution}{repository} and the \href{https://doi.org/10.5281/zenodo.21996987}{archive} preserve the version history. To check this edition, use \path{GuidedProofSearch_2026.zip} with Lean 4.32.2 and the supplied dependency manifest. From the folder containing \texttt{lean-toolchain} and \texttt{lakefile.toml} in this edition, run the commands below.
+\begin{flushleft}\small\ttfamily
+\textnormal{Fetch dependencies, build and inspect axiom use.}\\
+lake exe cache get\\
+lake build ProofSearchControl.Root\\
+lake env lean ProofSearchControl/AxiomAudit.lean
+\end{flushleft}
+The appendix identifies the conclusions for which the interpretation of a stochastic process or a schedule is supplied by the text.
 
-\begin{principle}[Proof-carrying exploration]\label{prn:proof-carrying}
-Use the fastest suitable engine in the exploratory loop only when its positive
-outputs can be converted into an independently checkable artifact whose
-semantics match the claim consumed downstream.
-\end{principle}
+\paragraph{Version note.} This edition makes the verifier and the cutoff algorithm computable in the formal statement. It separates code rank from word length and corrects the distance at zero mass. The reserve guarantee covers each provable target. Discovery of each particular proof follows under a uniform positive conditional floor for each fixed proof and continued search.
 
-For example, a specialized geometry engine may derive millions of relations
-and return a compact construction trace.  A narrow checker can validate that
-trace.  Depending on the required assurance, a proof assistant may then verify
-the checker, the trace, selected semantic interfaces, or the final theorem.
-There is no need to elaborate every failed branch in a heavyweight
-environment.  Conversely, an expensive search does not make the fast engine's
-unchecked assertion earned.
+\paragraph{Author and tools.} Alex Chengyu Li used the claim-graph approach of Proof Engine Infrastructure \cite{li2026proofengine}. The AI agent and the execution harness are replaceable components. The author used OpenAI Codex for proof development, implementation, checking and drafting the present proofs and exposition and takes responsibility for the definitions, results, proofs, citations, code and text. Related work is listed at \href{https://crabresearch.com/research}{Crab Research}.
 
-The feedback loop is therefore:
-\[
-\begin{array}{c}
-\text{human targets, utilities, and route priors}\\
-\downarrow\\
-\text{target--edge--route--tool scheduler}\\
-\downarrow\\
-\text{parallel candidate generation and analysis}\\
-\downarrow\\
-\text{claim-relative verification profiles}\\
-\downarrow\\
-\text{candidate-to-earned gate and claim-graph closure}\\
-\downarrow\\
-\text{updated blockers, failures, shared lemmas, and resource posteriors}\\
-\circlearrowleft
-\end{array}
-\]
+\section*{Appendix. What Lean checks}
 
-The two planes answer different questions.  The control plane asks where to
-search next; the evidentiary plane asks what the resulting artifact
-establishes.  No probability, model identity, agent reputation, or quantity of
-compute can substitute for the latter.
+These declarations are in \texttt{ProofSearchControl.Paper}. They use computability of rank functions and the fixed-input halting theorem in Mathlib. The stochastic claims below start at the conditional recurrence or the cost series. The interpretation of the random experiment and the three proposed empirical comparisons appear in the text.
 
-\section{Implications for LLM Mathematics}
+{\small\setlength{\parskip}{5pt}
 
-\subsection{Train for complete-path mass, not only local accuracy}
+\noindent\textbf{P1.} {\footnotesize\texttt{shortlex\_bijective}}\enspace Shortlex ranks give a bijection between words and natural numbers for every positive alphabet size.\par
 
-Tactic accuracy, pass@$k$, and benchmark solve rate remain useful, but they do
-not explain why a target was missed.  A control-plane evaluation should track
-probability mass along complete successful paths, identify necessary
-low-probability actions that were pruned, and measure verified work per unit of
-total cost.  Corollary~\ref{cor:guidance} predicts an exponential payoff from
-modest reductions in cumulative path surprisal.
+\noindent\textbf{P2.} {\footnotesize\texttt{shortest\_word}}\enspace For a provable word, a shortest accepted word occurs within the count through its length.\par
 
-This interpretation is consistent with current policy/value proof search
-\citep{hubert2025alphaproof,yang2023leandojo}: the network is valuable not
-because it certifies a tactic, but because it concentrates finite search on
-productive branches.  The distinction becomes more important at the research
-frontier, where the relevant path may contain method changes, literature
-retrieval, new definitions, auxiliary computation, and specialized tools
-rather than only tactics from an established library.
+\noindent\textbf{P3.} {\footnotesize\texttt{word\_no\_bound}}\enspace For an undecidable theorem set, a computable function of the target rank cannot bound the radii at all provable words.\par
 
-\subsection{Calibrate closure within budget, not timeless confidence}
+\noindent\textbf{P4.} {\footnotesize\texttt{no\_statement\_length\_bound}}\enspace A bound computed from the target length is also excluded in this case.\par
 
-A useful model should estimate a survival curve or hazard for earned closure.
-That estimate asks how likely an edge is to close in the next unit of compute,
-given that it has not closed so far.  The model should represent proof,
-refutation, formalization mismatch, and unresolved status separately.  In an
-undecidable setting, a timeout cannot convert ``no proof found'' into a final
-unprovability label.
+\noindent\textbf{P5.} {\footnotesize\texttt{halting\_no\_bound}}\enspace The binary checker based on halting at input zero has no computable radius bound.\par
 
-Human guidance enters as a prior over routes and semantic interpretations.
-Machine experience updates it.  Exact refutations, counterexamples, and
-independence results may justify hard exclusions; ordinary search failure
-usually justifies a weight change.  This is a probabilistic control rule, not a
-probabilistic definition of mathematical truth.
+\noindent\textbf{P6.} {\footnotesize\texttt{distance\_at\_zero}}\enspace Zero proof mass gives infinite search distance.\par
 
-\subsection{Coordinate portfolios through shared cuts}
+\noindent\textbf{P7.} {\footnotesize\texttt{proposal\_reserve}}\enspace The baseline mass and mixture recurrence give the tail bound, convergence to zero and a summable tail with the stated bound.\par
 
-Parallelism is most valuable when agents attack distinct bottlenecks whose
-outputs compose.  The scheduler should expose ownership, route identity,
-consumer claims, and verification plans before launching work.  Shared
-producer lemmas receive portfolio value; semantically duplicate fragments do
-not receive artificial credit merely because several agents generated them.
-Independent replication remains valuable when resources are deliberately
-allocated to verification rather than accidentally duplicated in discovery.
+\noindent\textbf{P8.} {\footnotesize\texttt{accumulated\_cost}}\enspace For positive hit probability at most one, the series of mean cost times the geometric tail sums to the mean cost divided by that probability.\par
 
-\subsection{Do not optimize generation into a downstream queue}
+\noindent\textbf{P9.} {\footnotesize\texttt{scheduled\_hit}}\enspace A schedule with the stated block increment reaches the accepting rank within the stated slot bound.\par
 
-AI-assisted mathematics can make candidate production grow faster than
-dependency closure, replay, exposition, and maintenance.  The resulting
-bottleneck displacement is developed in the mathematical-engineering account
-\citep{li2026engineering}.  The control plane incorporates that lesson by
-pricing verification and composition before allocating search.  A route that
-produces a huge opaque artifact may be mathematically valid yet economically
-inferior to a route that produces a reusable checked component.
+\noindent\textbf{P10.} {\footnotesize\texttt{portfolio\_schedule}}\enspace A block increment for each target suffices for each provable target to be hit at some finite stage.\par
 
-\section{Evaluation Program}
+\noindent\textbf{P11.} {\footnotesize\texttt{oneUnitBalancingIdentity}}\enspace The two-step response has the displayed one-attempt transfer identity.\par
 
-The framework yields measurements that differ from model-only leaderboards.
-For each target portfolio and resource horizon, report:
+\noindent\textbf{P12.} {\footnotesize\texttt{pairOptimal\_pairwiseBalanced}}\enspace Positive residual success and an interior failure probability force any optimal split to differ by at most one.\par
 
-\begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item earned target closure per GPU-hour, dollar, and verifier-hour;
-  \item calibration of $F_{t,\alpha}(B)$ against realized earned closure;
-  \item proof mass or a controlled estimator of complete-path mass, together
-        with realized search work;
-  \item route diversity and the frequency of necessary actions pruned by the
-        guided lane;
-  \item reachability gain and reuse count of newly earned edges;
-  \item generation, verification, transport, and composition cost separately;
-  \item accumulated verification debt: candidates awaiting an adequate check,
-        semantic binding, or dependency completion;
-  \item the fraction of closures found through the guided lane and through the
-        completeness reserve.
-\end{enumerate}
+\noindent\textbf{P13.} {\footnotesize\texttt{earnedEdge\_preserves\_Reachable}}\enspace Inputs reached at a common finite stage of the graph license the output of a checked rule.\par
 
-The following three hypotheses make the evaluation program testable.
+}
 
-\begin{conjecture}[Guidance-gain calibration]\label{conj:guidance-calibration}
-Holding verifier and attempt protocol fixed, reductions in estimated
-policy-relative proof distance should predict multiplicative reductions in
-realized candidate count according to Corollary~\ref{cor:guidance}, up to
-dependence, truncation, and cost heterogeneity that must be reported.
-\end{conjecture}
+\begin{thebibliography}{9}
+\bibitem{church1936} Alonzo Church (1936). \href{https://doi.org/10.2307/2371045}{An Unsolvable Problem of Elementary Number Theory}. American Journal of Mathematics 58, 345--363.
+\bibitem{turing1936} A. M. Turing (1936). \href{https://doi.org/10.1112/plms/s2-42.1.230}{On Computable Numbers, with an Application to the Entscheidungsproblem}. Proceedings of the London Mathematical Society 42, 230--265.
+\bibitem{dean2025difficulty} Walter Dean and Alberto Naibo (2025). \href{https://doi.org/10.1093/philmat/nkaf005}{Artificial Intelligence and Inherent Mathematical Difficulty}. Philosophia Mathematica 33, 283--329.
+\bibitem{polu2020} Stanislas Polu and Ilya Sutskever (2020). \href{https://arxiv.org/abs/2009.03393}{Generative Language Modeling for Automated Theorem Proving}. arXiv 2009.03393.
+\bibitem{yang2023leandojo} Kaiyu Yang, Aidan M. Swope, Alex Gu, Rahul Chalamala, Peiyang Song, Shixing Yu, Saad Godil, Ryan Prenger and Anima Anandkumar (2023). \href{https://doi.org/10.52202/075280-0944}{LeanDojo: Theorem Proving with Retrieval-Augmented Language Models}. NeurIPS 36.
+\bibitem{li2026proofengine} Alex Chengyu Li (2026). \href{https://doi.org/10.2139/ssrn.7237460}{Proof Engine Infrastructure: A Fail-Closed Claim-Graph Method for Accountable AI-Assisted Mathematical Research}. SSRN Scholarly Paper 7237460.
+\end{thebibliography}
 
-\begin{conjecture}[Graph-aware portfolio gain]\label{conj:graph-portfolio}
-At equal total compute, scheduling by expected earned reachability gain should
-close more weighted portfolio targets than scheduling each theorem
-independently, especially when targets share load-bearing producers.
-\end{conjecture}
-
-\begin{conjecture}[Engineering complementarity]\label{conj:engineering-complementarity}
-The marginal return from stronger LLM guidance should be larger when candidate
-outputs have predeclared verification boundaries, semantic interfaces, and
-claim-graph consumers than when proof generation is optimized without those
-complements.
-\end{conjecture}
-
-These conjectures are falsifiable.  Proof-mass estimates may prove too
-unstable; graph maintenance may cost more than it saves; or specialized tools
-may create transport debt that dominates their search advantage.  The
-framework requires those costs to be measured rather than assumed away.
-
-\section{Relation to Prior Work}
-
-\paragraph{Computability and proof length.}
-Recursive enumerability and the negative solution to the general decision
-problem supply the classical positive-instance/unknown-cutoff boundary
-\citep{church1936,turing1936}.  Gödelian speed-up and proof complexity show
-that proof length depends strongly on the formal system
-\citep{godel1936,cookreckhow1979}.  Dean and Naibo apply computability and
-complexity limits directly to contemporary AI and mathematical discovery
-\citep{dean2025difficulty}.  Section~2 uses these results as operational
-boundary conditions; it does not claim them as new.
-
-\paragraph{Universal and heuristic search.}
-Levin search allocates resources across candidate programs with a universal
-length prior.  Hutter combines program execution with enumeration of proofs of
-correctness and runtime bounds \citep{levin1973,hutter2002}.  Those systems
-give broad guarantees for well-defined search problems.  The present framework
-is narrower in universality but broader in research organization: it combines
-adaptive human/LLM route weights, heterogeneous verification boundaries,
-multiple mathematical targets, and downstream claim composition.
-Policy-relative distance serves here as an operational accounting quantity,
-not as a replacement for algorithmic probability or Kolmogorov complexity.
-
-\paragraph{Portfolio selection and strategy scheduling.}
-Classical ATP systems have long allocated time across heterogeneous strategies
-rather than relying on one universal configuration.  MaLARea couples learning
-and reasoning over large theorem libraries \citep{urban2014malarea}.  Modern
-Vampire schedules discover and regularize complementary strategies for
-sequential or parallel execution \citep{bartek2024scheduling}.  More generally,
-portfolio-based algorithm selection has learning-theoretic guarantees and
-overfitting limits \citep{balcan2021portfolio}.  These systems directly
-precede weighted tool and strategy choice.  Our control object adds three
-joint requirements: allocation ranges over typed mathematical claims rather
-than only prover configurations; success means an earned, semantically bound
-edge rather than a solver return alone; and utility includes downstream
-reachability together with verification and composition costs.
-
-\paragraph{Automated theory formation.}
-AM, HR, MATHsAiD, and related theory-exploration systems generate concepts,
-conjectures, proofs, and counterexamples rather than solving only a supplied
-theorem \citep{lenat1976,colton2002,mccasland2017}.  Recent self-play theorem
-provers continue this direction \citep{dong2025stp}; Chen and Li model
-theorems as a semantic-similarity graph and study conditions for exponential
-self-play growth \citep{chenli2026selfplay}.  Their graph supports curriculum
-expansion.  The graph here instead records typed evidentiary dependency and
-earned reachability; its control problem is which claim edge to fund and how
-to verify it.
-
-\paragraph{Neural and agentic theorem proving.}
-Generative proof models, retrieval-augmented provers, and large-scale formal
-RL systems learn proposal policies and guide tree search
-\citep{polu2020,yang2023leandojo,hubert2025alphaproof}.  AlphaProof already
-contains policy/value guidance, progressive sampling, AND nodes, a distributed
-matchmaker, and adaptive compute budgets.  Aletheia iterates generation,
-verification, and revision in natural language \citep{feng2026aletheia}; a
-recent formal study attacks hundreds of open problems with LLM--Lean agents
-and reports per-problem costs \citep{tsoukalas2026formalresearch}.  These works
-establish the inner-search precedent.  The present contribution is the outer,
-completeness-preserving and verification-cost-aware control plane over a
-portfolio of exact claim edges.
-
-\paragraph{Proof Engine and mathematical engineering.}
-The companion architecture separates generation from evidence and derives
-closure through earned claim edges \citep{li2026proofengine}; the claim-level
-framework defines heterogeneous verification profiles
-\citep{li2026auditable}; and the engineering-layer paper describes dependency
-closure, component contracts, resource profiles, and downstream bottleneck
-movement \citep{li2026engineering}.  This paper consumes only their minimal
-interfaces.  It supplies the upstream scheduler and closes the feedback loop
-from graph state to future search allocation.
-
-\section{Limitations and Scope}
-
-The results do not imply that every true mathematical statement will be found.
-They apply to targets with finite proof objects in the covered formal system.
-They do not select sound new axioms, settle semantic truth beyond the system,
-or give a finite physical budget for an unknown proof radius.
-
-Policy-relative distance refers to the complete proposal protocol: model
-policy, search algorithm, decoding parameters, representation, tool set,
-verifier, and resource cutoff.  Changing any of these changes $\mu_\pi$; the
-notation does not assert model-only invariance.  Exact proof mass is generally
-unavailable and must be estimated.  Correlation between parallel attempts,
-tree reuse, online learning, and variable verification costs can also make
-independent-sampling predictions inaccurate.  Proposition~\ref{prop:hitting}
-is therefore a baseline law, not a complete performance model.
-
-The scheduler objective contains human choices.  Target utilities, acceptable
-trust boundaries, semantic identity, and the value of explanation are not
-deduced from proof syntax.  Human judgment may itself be wrong, but making its
-role explicit is preferable to hiding it inside prompts or model scores.
-
-Finally, the completeness reserve is an asymptotic insurance policy.  A tiny
-reserve can be practically irrelevant within a finite project, while a large
-reserve can consume resources better spent on informed search.  Choosing
-$\varepsilon$ is a resource-allocation decision whose empirical optimum will
-vary by domain.  The theorem guarantees what is preserved, not what fraction
-is economically optimal.
-
-\section{Conclusion}
-
-A target provable in a declared machine-checkable system has a finite proof
-radius.  For an undecidable theorem set, no computable universal cutoff reveals
-that radius in advance.  AI-assisted mathematics therefore faces finite
-positive witnesses, potentially enormous and unknowable discovery cost, and no
-sound timeout-based test for universal failure.
-
-LLMs, human mathematical guidance, and specialized tools address this problem
-by redistributing probability and compute.  Their success is measured by the
-mass they place on complete valid proof objects and by the cost of turning
-those objects into earned, composable claims.  A completeness reserve allows
-arbitrary adaptive guidance without permanently deleting finite proofs from
-the search support.  An earned-claim hypergraph then converts local results
-into a portfolio-level control problem: fund the target--route--tool actions
-most likely to create valuable verified reachability, while preserving a
-small fair lane and pricing the downstream verification burden.
-
-This division of labor defines the proposed research method.  Humans specify
-targets, meanings, utilities, and informed route priors.  Agents navigate and
-update the weighted proof space.  Specialized engines search at the speed
-appropriate to their objects, while independent checkers determine evidentiary
-status.  The claim graph records what has actually become reachable.  More
-compute enlarges the practical frontier; guidance changes how quickly it is
-reached; verification prevents speed from becoming authority.
-
-\section*{Declaration of Generative AI Use}
-
-Generative AI tools assisted with literature discovery, structural drafting,
-and copy editing.  The author selected the framework, mathematical statements,
-scope restrictions, and final text, and takes responsibility for the paper.
-
-\bibliographystyle{plainnat}
-\bibliography{references}
-
+\par\medskip\noindent{\small First made public on 18 August 2026. \href{https://doi.org/10.5281/zenodo.21996987}{10.5281/zenodo.21996987}}
 \end{document}

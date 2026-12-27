@@ -1,3 +1,5 @@
+import Mathlib.Computability.Halting
+import Mathlib.Data.EReal.Basic
 import ProofSearchControl.Basic
 
 open scoped ENNReal
@@ -7,22 +9,55 @@ namespace ProofSearchControl.Paper
 abbrev Target := ℕ
 abbrev ProofCode := ℕ
 
-/-- Paper Definition `def:machine-checkable`: a target-indexed Boolean verifier. -/
+/-- A checker on length-lex ranks, with an effective verifier and a nonempty alphabet. -/
 structure MachineCheckableSystem where
+  alphabet : ℕ
+  positive : 0 < alphabet
   verify : ProofCode → Target → Bool
+  effective : Computable₂ verify
 
-/-- A target is provable exactly when some finite code is accepted. -/
 def Provable (T : MachineCheckableSystem) (φ : Target) : Prop :=
   ∃ p : ProofCode, T.verify p φ = true
 
-/-- Paper Definition `def:proof-radius`, on the positive-instance domain. -/
-noncomputable def proofRadius
-    (T : MachineCheckableSystem) (φ : Target) (h : Provable T φ) : ℕ :=
-  Nat.find h
-
-/-- Number of strings of length at most `radius` over an alphabet of size `b`. -/
 def candidateStringCount (b radius : ℕ) : ℕ :=
   ∑ k ∈ Finset.range (radius + 1), b ^ k
+
+theorem count_succ (b r : ℕ) :
+    candidateStringCount b (r+1) = candidateStringCount b r + b^(r+1) := by
+  simp only [candidateStringCount, Finset.sum_range_succ]
+
+theorem count_rec (b r : ℕ) :
+    candidateStringCount b (r+1) = 1 + b * candidateStringCount b r := by
+  induction r with
+  | zero => simp [candidateStringCount, Finset.sum_range_succ]
+  | succ r ih => 
+    rw [count_succ b (r+1)]
+    conv_lhs => rw [ih]
+    rw [count_succ b r, pow_succ b (r+1)]
+    ring
+
+theorem count_strict {b : ℕ} (hb : 0 < b) : StrictMono (candidateStringCount b) := by
+  apply strictMono_nat_of_lt_succ
+  intro n
+  rw [count_succ]
+  exact Nat.lt_add_of_pos_right (pow_pos hb _)
+
+theorem rank_finite (T : MachineCheckableSystem) (p : ℕ) :
+    ∃ r, p < candidateStringCount T.alphabet r := by
+  refine ⟨p, ?_⟩
+  induction p with
+  | zero => simp [candidateStringCount]
+  | succ n ih =>
+    exact lt_of_le_of_lt ih ((count_strict T.positive) (Nat.lt_succ_self n))
+
+noncomputable def codeLength (T : MachineCheckableSystem) (p : ℕ) : ℕ :=
+  Nat.find (rank_finite T p)
+
+noncomputable def firstProof (T : MachineCheckableSystem) (φ : Target)
+    (h : Provable T φ) : ℕ := Nat.find h
+
+noncomputable def proofRadius (T : MachineCheckableSystem) (φ : Target)
+    (h : Provable T φ) : ℕ := codeLength T (firstProof T φ h)
 
 /-- A proposal protocol is a probability mass function on complete finite outputs. -/
 abbrev ProposalProtocol := PMF ProofCode
@@ -39,8 +74,8 @@ noncomputable def proofMassReal
 
 /-- Paper Definition `def:proof-mass`: negative log of total accepted mass. -/
 noncomputable def policyRelativeDistance
-    (T : MachineCheckableSystem) (φ : Target) (π : ProposalProtocol) : ℝ :=
-  -Real.log (proofMassReal T φ π)
+    (T : MachineCheckableSystem) (φ : Target) (π : ProposalProtocol) : EReal :=
+  if proofMassReal T φ π = 0 then ⊤ else ↑(-Real.log (proofMassReal T φ π))
 
 /-- Scalar expected-attempt accounting used after a proof mass is fixed. -/
 noncomputable def expectedAttempts (M : ℝ) : ℝ := M⁻¹

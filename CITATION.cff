@@ -1,18 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this paper or formalization, please cite this repository and the manuscript."
-title: "Guided Proof-Space Evolution: Finite Proof Radius and Completeness-Preserving Resource Allocation for AI-Assisted Mathematics"
+title: "Guided Proof-Space Evolution: Proof Length, Search Probability and the Cost of Keeping a Reserve"
 type: software
 authors:
   - family-names: Li
     given-names: Alex Chengyu
-    email: cl7076@nyu.edu
-version: 1.0.0
-date-released: 2026-08-18
+    orcid: "https://orcid.org/0009-0008-4516-8946"
+version: 2.0.0
+date-released: 2026-12-27
 repository-code: "https://github.com/crabsatellite/guided-proof-space-evolution"
 preferred-citation:
   type: article
   authors:
     - family-names: Li
       given-names: Alex Chengyu
-  title: "Guided Proof-Space Evolution: Finite Proof Radius and Completeness-Preserving Resource Allocation for AI-Assisted Mathematics"
+  title: "Guided Proof-Space Evolution: Proof Length, Search Probability and the Cost of Keeping a Reserve"
   year: 2026
